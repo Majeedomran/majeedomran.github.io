@@ -21,13 +21,23 @@ jobs:
       - name: Checkout M4 HUB
         uses: actions/checkout@v4
 
-      - name: Prepare M4 HUB and current MAJEED PS4 host
+      - name: Checkout verified PS4 exploit host
+        uses: actions/checkout@v4
+        with:
+          repository: odiecay/pwn
+          ref: 3007b655a1eb5010b829e8e52c69ad6017071352
+          path: _pwn
+
+      - name: Verify upstream host and prepare M4 HUB
         run: |
           set -euo pipefail
+          python3 _pwn/tools/check.py
+
           mkdir -p _site
           rsync -a --exclude='.git' --exclude='.github' --exclude='_site' ./ _site/
           touch _site/.nojekyll
 
+          # Keep the previous known host available as a manual fallback.
           HOST_ZIP=/tmp/GoldHEN-GitHub-Pages.zip
           curl --fail --location --silent --show-error \
             https://github.com/patnawa/GoldhenPS4/releases/download/v1.0.7/GoldHEN-GitHub-Pages.zip \
@@ -48,6 +58,8 @@ jobs:
           rm -rf _site/jb
           mkdir -p _site/jb
           cp -a "$HOST_ROOT"/. _site/jb/
+          mkdir -p _site/jb/pwn
+          rsync -a --exclude='.git' --exclude='.github' _pwn/ _site/jb/pwn/
 
           cat > _site/jb/index.html <<'HTML'
           <!doctype html>
@@ -56,23 +68,32 @@ jobs:
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width,initial-scale=1">
             <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate">
-            <meta http-equiv="refresh" content="0;url=./g2all/">
+            <meta http-equiv="Pragma" content="no-cache">
+            <meta http-equiv="Expires" content="0">
+            <meta http-equiv="refresh" content="0;url=./pwn/">
             <title>MAJEED PS4 HOST</title>
           </head>
           <body>
             <p>MAJEED PS4 HOST</p>
-            <p><a href="./g2all/">Open PS4 Host</a></p>
-            <script>window.location.replace("./g2all/");</script>
+            <p><a href="./pwn/">Open PS4 Host</a></p>
+            <script>window.location.replace("./pwn/");</script>
           </body>
           </html>
           HTML
 
           test -s _site/jb/index.html
-          grep -q 'MAJEED PS4 HOST' _site/jb/index.html
+          test -s _site/jb/pwn/index.html
+          test -s _site/jb/pwn/src/strategy.js
+          test -s _site/jb/pwn/src/combined.js
+          test -s _site/jb/pwn/afterglow/combined.html
+          test -s _site/jb/pwn/afterglow/patchset-1402.bin
+          test -s _site/jb/pwn/afterglow/goldhen.bin
+          grep -q '14.02' _site/jb/pwn/src/strategy.js
+          grep -q 'const BUILD' _site/jb/pwn/src/combined.js
+          grep -q './pwn/' _site/jb/index.html
+          # Previous host remains available at /jb/g2all/ for rollback.
           test -s _site/jb/g2all/index.html
-          test -s _site/jb/g2all/slopkit/patches/1402.bin
-          test -s _site/jb/g2all/goldhen_2.4b18.14.bin
-          echo "Verified MAJEED PS4 HOST: pinned v1.0.7, SHA256 checked, 14.02 files present."
+          echo "Verified pinned odiecay/pwn host for PS4 14.02; previous host retained at /jb/g2all/."
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

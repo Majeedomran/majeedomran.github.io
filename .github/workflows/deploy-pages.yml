@@ -71,42 +71,19 @@ jobs:
             mv _site/jb/g2all _site/jb/legacy/g2all
           fi
 
-          # Put the new exploit files at the original /jb/g2all/ URL.
-          cp -a _site/jb/pwn _site/jb/g2all
-
-          # Keep the original /jb/ landing URL and send it to the original host path.
-          cat > _site/jb/index.html <<'HTML'
-          <!doctype html>
-          <html lang="en">
-          <head>
-            <meta charset="utf-8">
-            <meta name="viewport" content="width=device-width,initial-scale=1">
-            <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate">
-            <meta http-equiv="Pragma" content="no-cache">
-            <meta http-equiv="Expires" content="0">
-            <meta http-equiv="refresh" content="0;url=./g2all/?v=20261206">
-            <title>MAJEED PS4 HOST</title>
-          </head>
-          <body>
-            <p>MAJEED PS4 HOST</p>
-            <p><a href="./g2all/?v=20261206">Open updated PS4 Host</a></p>
-            <script>window.location.replace("./g2all/?v=20261206");</script>
-          </body>
-          </html>
-          HTML
+          # Serve the new exploit directly from the original /jb/ URL (no g2all path).
+          cp -a _site/jb/pwn/. _site/jb/
 
           test -s _site/jb/index.html
-          test -s _site/jb/g2all/index.html
-          test -s _site/jb/g2all/src/strategy.js
-          test -s _site/jb/g2all/src/combined.js
-          test -s _site/jb/g2all/afterglow/combined.html
-          test -s _site/jb/g2all/afterglow/patchset-1402.bin
-          test -s _site/jb/g2all/afterglow/goldhen.bin
+          test -s _site/jb/src/strategy.js
+          test -s _site/jb/src/combined.js
+          test -s _site/jb/afterglow/combined.html
+          test -s _site/jb/afterglow/patchset-1402.bin
+          test -s _site/jb/afterglow/goldhen.bin
           test -s _site/jb/legacy/g2all/index.html
-          grep -q '20261206-1' _site/jb/g2all/index.html
-          grep -q 'MAJEED_BUILD=20261206-1' _site/jb/g2all/afterglow/cache.appcache
-          grep -q './g2all/?v=20261206' _site/jb/index.html
-          echo "Verified updated exploit served from the original /jb/g2all/ URL, with legacy fallback retained."
+          grep -q '20261206-1' _site/jb/index.html
+          grep -q 'MAJEED_BUILD=20261206-1' _site/jb/afterglow/cache.appcache
+          echo "Verified updated exploit served directly from the original /jb/ URL, with legacy fallback retained."
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

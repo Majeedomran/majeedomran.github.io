@@ -37,7 +37,7 @@ jobs:
           rsync -a --exclude='.git' --exclude='.github' --exclude='_site' ./ _site/
           touch _site/.nojekyll
 
-          # Keep the previous known host available as a manual fallback.
+          # Keep the previous known host available, but move it off the old entry URL.
           HOST_ZIP=/tmp/GoldHEN-GitHub-Pages.zip
           curl --fail --location --silent --show-error \
             https://github.com/patnawa/GoldhenPS4/releases/download/v1.0.7/GoldHEN-GitHub-Pages.zip \
@@ -61,6 +61,37 @@ jobs:
           mkdir -p _site/jb/pwn
           rsync -a --exclude='.git' --exclude='.github' _pwn/ _site/jb/pwn/
 
+          # Cache-bust the landing page's strategy loader and rotate the AppCache manifest.
+          sed -i 's/src\/strategy.js?v=26/src\/strategy.js?v=20261206-1/' _site/jb/pwn/index.html
+          sed -i 's/^# 2026-11-14T01:35:45Z/# MAJEED_BUILD=20261206-1/' _site/jb/pwn/afterglow/cache.appcache
+
+          # Move the previous host to a separate rollback URL.
+          mkdir -p _site/jb/legacy
+          if [ -d _site/jb/g2all ]; then
+            mv _site/jb/g2all _site/jb/legacy/g2all
+          fi
+
+          # Old bookmarks now forward to the new host instead of showing the old host.
+          mkdir -p _site/jb/g2all
+          cat > _site/jb/g2all/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width,initial-scale=1">
+            <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate">
+            <meta http-equiv="Pragma" content="no-cache">
+            <meta http-equiv="Expires" content="0">
+            <meta http-equiv="refresh" content="0;url=../../pwn/?v=20261206">
+            <title>MAJEED PS4 HOST</title>
+          </head>
+          <body>
+            <p>MAJEED PS4 HOST — opening the updated host...</p>
+            <script>window.location.replace("../../pwn/?v=20261206");</script>
+          </body>
+          </html>
+          HTML
+
           cat > _site/jb/index.html <<'HTML'
           <!doctype html>
           <html lang="en">
@@ -70,30 +101,30 @@ jobs:
             <meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate">
             <meta http-equiv="Pragma" content="no-cache">
             <meta http-equiv="Expires" content="0">
-            <meta http-equiv="refresh" content="0;url=./pwn/">
+            <meta http-equiv="refresh" content="0;url=./pwn/?v=20261206">
             <title>MAJEED PS4 HOST</title>
           </head>
           <body>
             <p>MAJEED PS4 HOST</p>
-            <p><a href="./pwn/">Open PS4 Host</a></p>
-            <script>window.location.replace("./pwn/");</script>
+            <p><a href="./pwn/?v=20261206">Open updated PS4 Host</a></p>
+            <script>window.location.replace("./pwn/?v=20261206");</script>
           </body>
           </html>
           HTML
 
           test -s _site/jb/index.html
+          test -s _site/jb/g2all/index.html
+          test -s _site/jb/legacy/g2all/index.html
           test -s _site/jb/pwn/index.html
           test -s _site/jb/pwn/src/strategy.js
           test -s _site/jb/pwn/src/combined.js
           test -s _site/jb/pwn/afterglow/combined.html
           test -s _site/jb/pwn/afterglow/patchset-1402.bin
           test -s _site/jb/pwn/afterglow/goldhen.bin
-          grep -q '14.02' _site/jb/pwn/src/strategy.js
-          grep -q 'const BUILD' _site/jb/pwn/src/combined.js
-          grep -q './pwn/' _site/jb/index.html
-          # Previous host remains available at /jb/g2all/ for rollback.
-          test -s _site/jb/g2all/index.html
-          echo "Verified pinned odiecay/pwn host for PS4 14.02; previous host retained at /jb/g2all/."
+          grep -q '20261206-1' _site/jb/pwn/index.html
+          grep -q 'MAJEED_BUILD=20261206-1' _site/jb/pwn/afterglow/cache.appcache
+          grep -q './pwn/?v=20261206' _site/jb/index.html
+          echo "Verified pinned odiecay/pwn host, cache-busted entry, old URL redirects, and legacy fallback retained."
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

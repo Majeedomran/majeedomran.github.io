@@ -74,6 +74,42 @@ jobs:
           # Serve the new exploit directly from the original /jb/ URL (no g2all path).
           cp -a _site/jb/pwn/. _site/jb/
 
+          # Add PS4 Llama as an optional standalone tool, never as part of auto-jailbreak.
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path("_site/jb")
+          index = root / "index.html"
+          html = index.read_text(encoding="utf-8")
+          needle = "          add('Diagnostics', 'diag.html', 'small');\n        } else if (route.engine === 'afterglow')"
+          replacement = "          add('Diagnostics', 'diag.html', 'small');\n          add('PS4 Llama AI', 'llama.html', 'small');\n        } else if (route.engine === 'afterglow')"
+          if needle not in html:
+              raise SystemExit("Could not find the 14.x menu insertion point")
+          index.write_text(html.replace(needle, replacement, 1), encoding="utf-8")
+
+          (root / "llama.html").write_text("""<!doctype html>
+          <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+          <title>MAJEED PS4 HOST - PS4 Llama</title>
+          <style>
+          body{margin:0;background:#0a0c0f;color:#d8e0ea;font:16px/1.6 Arial,sans-serif}
+          main{max-width:760px;margin:36px auto;padding:22px;background:#111820;border:1px solid #263443;border-radius:14px}
+          h1,h2{color:#eef3f9}a{color:#8fc7ff}code{background:#202a35;padding:3px 6px;border-radius:5px}
+          .note{color:#e9cf8a}.btn{display:inline-block;background:#123426;color:#c3f2d7;padding:12px 16px;border-radius:8px;text-decoration:none}
+          </style><main>
+          <h1>PS4 Llama AI</h1>
+          <p>Run a small local AI model on the PS4 and chat from a phone or computer on the same network.</p>
+          <p><a class="btn" href="https://store.brewology.com/dl/29519/ps4-llama.elf">Download ps4-llama.elf (8 MB)</a></p>
+          <h2>How to use</h2><ol>
+          <li>First run GoldHEN. Enable its <b>BinLoader Server</b> in GoldHEN Settings.</li>
+          <li>Send <code>ps4-llama.elf</code> to the PS4 BinLoader at port <code>9090</code> using a payload sender that supports ELF files.</li>
+          <li>Copy a small <code>.gguf</code> model into <code>/data/llama</code> on the PS4. The developer recommends Qwen2.5 0.5B Instruct in Q4_0 or Q4_K_M.</li>
+          <li>From a phone or computer on the same network, open <code>http://PS4-IP:8940</code>, choose the model and load it.</li>
+          </ol>
+          <p class="note">Important: this is a separate optional payload, not part of the automatic jailbreak. Firmware 14.02 compatibility has not been independently confirmed. Small models only; loading another model or restarting the payload may require a full console reboot.</p>
+          <p><a href="index.html?menu=1">Back to PS4 Host</a></p>
+          </main></html>
+          """, encoding="utf-8")
+          PY
+
           test -s _site/jb/index.html
           test -s _site/jb/src/strategy.js
           test -s _site/jb/src/combined.js
@@ -81,9 +117,11 @@ jobs:
           test -s _site/jb/afterglow/patchset-1402.bin
           test -s _site/jb/afterglow/goldhen.bin
           test -s _site/jb/legacy/g2all/index.html
+          test -s _site/jb/llama.html
+          grep -q 'PS4 Llama AI' _site/jb/index.html
           grep -q '20261206-1' _site/jb/index.html
           grep -q 'MAJEED_BUILD=20261206-1' _site/jb/afterglow/cache.appcache
-          echo "Verified updated exploit served directly from the original /jb/ URL, with legacy fallback retained."
+          echo "Verified updated exploit at /jb/ and optional PS4 Llama page."
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

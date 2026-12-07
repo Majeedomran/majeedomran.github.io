@@ -116,8 +116,8 @@ jobs:
 
           diag = Path("_site/jb/diag.html")
           html = diag.read_text(encoding="utf-8")
-          old = "<h2>Files</h2>\\n        <table>"
-          new = "<h2>Files</h2>\\n        <table class=\\"files-table\\">"
+          old = "<h2>Files</h2>\n        <table>"
+          new = "<h2>Files</h2>\n        <table class=\"files-table\">"
           if old not in html:
               raise SystemExit("Could not find the original Diagnostics files table")
           html = html.replace(old, new, 1)

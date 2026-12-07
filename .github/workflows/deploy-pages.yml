@@ -110,16 +110,31 @@ jobs:
           """, encoding="utf-8")
           PY
 
-          # Visual-only layout safeguards for narrow/short PS4 browser viewports.
-          # Keep the upstream colors, typography, exploit scripts and execution pages unchanged.
+          # Keep the original Diagnostics design while fitting its five-column file table.
           python3 - <<'PY'
           from pathlib import Path
+
+          diag = Path("_site/jb/diag.html")
+          html = diag.read_text(encoding="utf-8")
+          old = "<h2>Files</h2>\\n        <table>"
+          new = "<h2>Files</h2>\\n        <table class=\\"files-table\\">"
+          if old not in html:
+              raise SystemExit("Could not find the original Diagnostics files table")
+          html = html.replace(old, new, 1)
+          diag.write_text(html, encoding="utf-8")
 
           safety = """<style id="majeed-layout-safety">
           html, body { max-width: 100%; overflow-x: hidden; }
           img, video, canvas, iframe { max-width: 100%; }
           .wrap, .shell, main { box-sizing: border-box; max-width: 100%; }
           table { width: 100%; max-width: 100%; table-layout: fixed; }
+          .files-table { font-size: 11px; }
+          .files-table th, .files-table td { padding: 5px 3px; overflow-wrap: anywhere; word-break: break-all; }
+          .files-table th:nth-child(1), .files-table td:nth-child(1) { width: 23%; }
+          .files-table th:nth-child(2), .files-table td:nth-child(2) { width: 9%; }
+          .files-table th:nth-child(3), .files-table td:nth-child(3) { width: 24%; }
+          .files-table th:nth-child(4), .files-table td:nth-child(4) { width: 9%; }
+          .files-table th:nth-child(5), .files-table td:nth-child(5) { width: 35%; }
           th, td { overflow-wrap: anywhere; word-wrap: break-word; }
           pre, code, .mono { overflow-wrap: anywhere; word-break: break-word; }
           @media (max-width: 680px) {

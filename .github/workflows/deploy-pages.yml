@@ -346,10 +346,13 @@ jobs:
           assert 'value="auto" checked' in html
           assert 'value="nexhen"' in html
           assert "params.get('run') === '1'" in js
-          assert "params.set('payload', 'nexhen.bin')" in js
+          assert "params.set('payload', 'goldhen.bin')" in js
+          assert "selectedPayload() === 'nexhen'" in js
+          assert "9090" in js
           assert "Auto → " in js
+          assert "NexHEN guide" in html
           assert "combined.html?menu=1&v=" in index
-          assert nexhen_target.is_file()
+          assert nexhen_source.is_file()
           print("Integrated manual launch, Auto-last-HEN, GoldHEN and NexHEN.")
           PY
 

@@ -158,6 +158,93 @@ jobs:
           """, encoding="utf-8")
           PY
 
+          # Add NexHEN as a selectable payload in the same manual exploit flow.
+          cp _site/jb/nexhen/nexHEN-PS4.bin _site/jb/afterglow/nexhen.bin
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path("_site/jb")
+          index = root / "index.html"
+          html = index.read_text(encoding="utf-8")
+          old = "        var menu = params.get('menu') === '1';"
+          new = "        var menu = params.get('menu') !== '0' && params.get('run') !== '1';"
+          if old not in html:
+              raise SystemExit("Could not locate host auto-run switch")
+          html = html.replace(old, new, 1)
+          old = """          add('Start Wobkot + Afterglow', 'afterglow/combined.html?run=1', 'primary');
+          add('Choose payload', 'afterglow/combined.html?menu=1', 'secondary');"""
+          new = """          add('Start jailbreak + GoldHEN', 'afterglow/combined.html?run=1&payload=goldhen', 'primary');
+          add('Start jailbreak + NexHEN', 'afterglow/combined.html?run=1&payload=nexhen', 'secondary');
+          add('Payload options / manual start', 'afterglow/combined.html?menu=1', 'small');"""
+          if old not in html:
+              raise SystemExit("Could not locate combined-engine menu options")
+          html = html.replace(old, new, 1)
+          index.write_text(html, encoding="utf-8")
+
+          combined_html = root / "afterglow/combined.html"
+          page = combined_html.read_text(encoding="utf-8")
+          old = """              <label><input type="radio" name="payload" value="hen" /><span>ps4-hen</span></label>
+              <label><input type="radio" name="payload" value="none" /><span>none</span></label>"""
+          new = """              <label><input type="radio" name="payload" value="hen" /><span>ps4-hen</span></label>
+              <label><input type="radio" name="payload" value="nexhen" /><span>NexHEN</span></label>
+              <label><input type="radio" name="payload" value="none" /><span>none</span></label>"""
+          if old not in page:
+              raise SystemExit("Could not locate payload radio options")
+          combined_html.write_text(page.replace(old, new, 1), encoding="utf-8")
+
+          js_path = root / "src/combined.js"
+          js = js_path.read_text(encoding="utf-8")
+          old = """    updatePayloadSummary();
+          }
+
+          function rememberPayload()"""
+          new = """    const requested = query().get('payload');
+            if (requested) {
+              const radio = document.querySelector(`input[name="payload"][value="${requested}"]`);
+              if (radio) radio.checked = true;
+            }
+            updatePayloadSummary();
+          }
+
+          function rememberPayload()"""
+          if old not in js:
+              raise SystemExit("Could not patch requested payload selection")
+          js = js.replace(old, new, 1)
+          old = """    setText('payload-name', payload === 'goldhen' ? 'GoldHEN' : payload === 'hen' ? 'ps4-hen' : 'none');"""
+          new = """    setText('payload-name', payload === 'goldhen' ? 'GoldHEN' : payload === 'hen' ? 'ps4-hen' : payload === 'nexhen' ? 'NexHEN' : 'none');"""
+          if old not in js:
+              raise SystemExit("Could not patch payload label")
+          js = js.replace(old, new, 1)
+          old = """    } else {
+              params.set('payload', '');
+              params.delete('mode');
+            }"""
+          new = """    } else if (payload === 'nexhen') {
+              params.set('payload', 'nexhen.bin');
+              params.delete('mode');
+            } else {
+              params.set('payload', '');
+              params.delete('mode');
+            }"""
+          if old not in js:
+              raise SystemExit("Could not patch NexHEN payload argument")
+          js = js.replace(old, new, 1)
+          old = """      else if (payload_choice === 'hen') prefetch('hen.bin');
+      prefetch('patchset-'"""
+          new = """      else if (payload_choice === 'hen') prefetch('hen.bin');
+      else if (payload_choice === 'nexhen') prefetch('nexhen.bin');
+      prefetch('patchset-'"""
+          if old not in js:
+              raise SystemExit("Could not patch NexHEN prefetch")
+          js = js.replace(old, new, 1)
+          old = """        const label = selectedPayload() === 'hen' ? 'ps4-hen' : 'GoldHEN';"""
+          new = """        const choice = selectedPayload();
+        const label = choice === 'hen' ? 'ps4-hen' : choice === 'nexhen' ? 'NexHEN' : 'GoldHEN';"""
+          if old not in js:
+              raise SystemExit("Could not patch success label")
+          js = js.replace(old, new, 1)
+          js_path.write_text(js, encoding="utf-8")
+          PY
+
           # Keep the original Diagnostics design while fitting its five-column file table.
           python3 - <<'PY'
           from pathlib import Path

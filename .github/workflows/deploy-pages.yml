@@ -298,35 +298,12 @@ jobs:
               "async function loadPayload(url, preloaded) {",
               "async function loadPayload(url, preloaded, allowNonJmp) {",
               "Afterglow payload loader signature")
-          fast = replace_once(
-              fast,
-              """  if (blob[0] !== 0xe9) {
-                say("[p] " + url + " does not start with a jmp -- not a raw payload, refusing");
-                return false;
-              }""",
-              """  if (!allowNonJmp && blob[0] !== 0xe9) {
-                say("[p] " + url + " does not start with a jmp -- not a raw payload, refusing");
-                return false;
-              }
-              if (allowNonJmp) say("[p] using the official nexHEN bootstrap entry point");""",
-              "Afterglow bootstrap format guard")
-          fast = replace_once(
-              fast,
-              """  if (want !== "") {
-                iface.payload = (mode === "goldhen")
-                  ? await loadEnabler(want || "goldhen.bin", k, kbase, hostFree)
-                  : await loadPayload(want || "hen.bin");
-              }""",
-              """  if (want !== "") {
-                if (mode === "goldhen") {
-                  iface.payload = await loadEnabler(want || "goldhen.bin", k, kbase, hostFree);
-                } else if (mode === "nexhen") {
-                  iface.payload = await loadPayload(want || "../nexhen/nexHEN-PS4.bin", null, true);
-                } else {
-                  iface.payload = await loadPayload(want || "hen.bin");
-                }
-              }""",
-              "Afterglow NexHEN mode")
+          old_guard = '  if (blob[0] !== 0xe9) {\\n    say("[p] " + url + " does not start with a jmp -- not a raw payload, refusing");\\n    return false;\\n  }'
+          new_guard = '  if (!allowNonJmp && blob[0] !== 0xe9) {\\n    say("[p] " + url + " does not start with a jmp -- not a raw payload, refusing");\\n    return false;\\n  }\\n  if (allowNonJmp) say("[p] using the official nexHEN bootstrap entry point");'
+          fast = replace_once(fast, old_guard, new_guard, "Afterglow bootstrap format guard")
+          old_dispatch = '  if (want !== "") {\\n    iface.payload = (mode === "goldhen")\\n      ? await loadEnabler(want || "goldhen.bin", k, kbase, hostFree)\\n      : await loadPayload(want || "hen.bin");\\n  }'
+          new_dispatch = '  if (want !== "") {\\n    if (mode === "goldhen") {\\n      iface.payload = await loadEnabler(want || "goldhen.bin", k, kbase, hostFree);\\n    } else if (mode === "nexhen") {\\n      iface.payload = await loadPayload(want || "../nexhen/nexHEN-PS4.bin", null, true);\\n    } else {\\n      iface.payload = await loadPayload(want || "hen.bin");\\n    }\\n  }'
+          fast = replace_once(fast, old_dispatch, new_dispatch, "Afterglow NexHEN mode")
           fast_path.write_text(fast, encoding="utf-8")
 
           bridge = bridge_path.read_text(encoding="utf-8")

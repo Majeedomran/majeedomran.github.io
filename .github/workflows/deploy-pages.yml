@@ -62,8 +62,8 @@ jobs:
           rsync -a --exclude='.git' --exclude='.github' _pwn/ _site/jb/pwn/
 
           # Cache-bust the updated exploit strategy and rotate its AppCache manifest.
-          sed -i 's/src\/strategy.js?v=26/src\/strategy.js?v=20261209-1/' _site/jb/pwn/index.html
-          sed -i 's/^# 2026-11-14T01:35:45Z/# MAJEED_BUILD=20261209-1/' _site/jb/pwn/afterglow/cache.appcache
+          sed -i 's/src\/strategy.js?v=26/src\/strategy.js?v=20261209-2/' _site/jb/pwn/index.html
+          sed -i 's/^# 2026-11-14T01:35:45Z/# MAJEED_BUILD=20261209-2/' _site/jb/pwn/afterglow/cache.appcache
 
           # Preserve the old host under a rollback-only path.
           mkdir -p _site/jb/legacy
@@ -446,8 +446,10 @@ jobs:
           test -s _site/jb/afterglow/goldhen.bin
           test -s _site/jb/legacy/g2all/index.html
           test -s _site/jb/llama.html
+          test -s _site/jb/nexhen/nexHEN-PS4.bin
+          test -s _site/jb/nexhen/nexHEN-PS4.elf
           grep -q 'PS4 Llama AI' _site/jb/index.html
-          grep -q '20261209-1' _site/jb/index.html
+          grep -q '20261209-2' _site/jb/index.html
           python3 - <<'PY'
           import re
           from pathlib import Path
@@ -461,14 +463,19 @@ jobs:
           node --check /tmp/majeed-route-check.js
           node --check _site/jb/src/strategy.js
           node --check _site/jb/src/combined.js
+          node --check --input-type=module < _site/jb/src/afterglow_fast.js
+          node --check --input-type=module < _site/jb/src/afterglow_bridge.js
           grep -q 'value="auto" checked' _site/jb/afterglow/combined.html
           grep -q 'value="nexhen"' _site/jb/afterglow/combined.html
           grep -q "params.get('run') === '1'" _site/jb/src/combined.js
-          grep -q 'GoldHEN bootstrap' _site/jb/src/combined.js
-          grep -q '9090' _site/jb/src/combined.js
+          grep -q 'NexHEN bootstrap' _site/jb/src/combined.js
+          grep -q 'nexHEN-PS4.bin' _site/jb/src/combined.js
+          grep -q 'mode === "nexhen"' _site/jb/src/afterglow_fast.js
+          grep -q 'allowNonJmp' _site/jb/src/afterglow_fast.js
+          grep -q 'afterglow_fast.js?v=20261209-2' _site/jb/src/afterglow_bridge.js
           grep -q 'NexHEN guide' _site/jb/afterglow/combined.html
           ! grep -q 'state.armed = !manual' _site/jb/src/combined.js
-          grep -q 'MAJEED_BUILD=20261209-1' _site/jb/afterglow/cache.appcache
+          grep -q 'MAJEED_BUILD=20261209-2' _site/jb/afterglow/cache.appcache
           echo "Verified updated exploit at /jb/ and optional PS4 Llama page."
 
       - name: Configure GitHub Pages

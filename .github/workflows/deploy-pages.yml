@@ -127,7 +127,7 @@ jobs:
           index = root / "index.html"
           html = index.read_text(encoding="utf-8")
           needle = "          add('PS4 Llama AI', 'llama.html', 'small');"
-          replacement = needle + "\\n          add('NexHEN v1.00', 'nexhen.html', 'small');"
+          replacement = needle + "\n          add('NexHEN v1.00', 'nexhen.html', 'small');"
           if needle not in html:
               raise SystemExit("Could not find PS4 Llama menu insertion point for NexHEN")
           index.write_text(html.replace(needle, replacement, 1), encoding="utf-8")
@@ -218,6 +218,19 @@ jobs:
           test -s _site/jb/llama.html
           grep -q 'PS4 Llama AI' _site/jb/index.html
           grep -q '20261206-1' _site/jb/index.html
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("_site/jb/index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", html, re.S)
+          inline = [script for script in scripts if script.strip()]
+          if not inline:
+              raise SystemExit("No inline route script found")
+          Path("/tmp/majeed-route-check.js").write_text(inline[-1], encoding="utf-8")
+          PY
+          node --check /tmp/majeed-route-check.js
+          node --check _site/jb/src/strategy.js
+          node --check _site/jb/src/combined.js
           grep -q 'MAJEED_BUILD=20261206-1' _site/jb/afterglow/cache.appcache
           echo "Verified updated exploit at /jb/ and optional PS4 Llama page."
 

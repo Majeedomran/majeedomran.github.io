@@ -62,8 +62,8 @@ jobs:
           rsync -a --exclude='.git' --exclude='.github' _pwn/ _site/jb/pwn/
 
           # Cache-bust the updated exploit strategy and rotate its AppCache manifest.
-          sed -i 's/src\/strategy.js?v=26/src\/strategy.js?v=20261206-1/' _site/jb/pwn/index.html
-          sed -i 's/^# 2026-11-14T01:35:45Z/# MAJEED_BUILD=20261206-1/' _site/jb/pwn/afterglow/cache.appcache
+          sed -i 's/src\/strategy.js?v=26/src\/strategy.js?v=20261209-1/' _site/jb/pwn/index.html
+          sed -i 's/^# 2026-11-14T01:35:45Z/# MAJEED_BUILD=20261209-1/' _site/jb/pwn/afterglow/cache.appcache
 
           # Preserve the old host under a rollback-only path.
           mkdir -p _site/jb/legacy
@@ -158,6 +158,186 @@ jobs:
           """, encoding="utf-8")
           PY
 
+          # Integrate the HEN choices into the combined 14.02 flow, with manual launch.
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import shutil
+
+          root = Path("_site/jb")
+          js_path = root / "src/combined.js"
+          html_path = root / "afterglow/combined.html"
+          index_path = root / "index.html"
+
+          def replace_once(text, old, new, label):
+              if old not in text:
+                  raise SystemExit("Could not patch " + label)
+              return text.replace(old, new, 1)
+
+          js = js_path.read_text(encoding="utf-8")
+          js = replace_once(js, "  const BUILD = '26';",
+                            "  const BUILD = '20261209-1';", "combined build id")
+
+          old_summary = """  function updatePayloadSummary() {
+              const payload = selectedPayload();
+              setText('payload-name', payload === 'goldhen' ? 'GoldHEN' : payload === 'hen' ? 'ps4-hen' : 'none');
+            }"""
+          new_summary = """  function updatePayloadSummary() {
+              const choice = selectedChoice();
+              const payload = selectedPayload();
+              const label = payload === 'nexhen' ? 'NexHEN' : 'GoldHEN';
+              setText('payload-name', choice === 'auto' ? 'Auto → ' + label : label);
+            }"""
+          js = replace_once(js, old_summary, new_summary, "payload summary")
+
+          payload_functions = """  function selectedChoice() {
+              const radio = document.querySelector('input[name="payload"]:checked');
+              return radio ? radio.value : 'auto';
+            }
+
+            function selectedPayload() {
+              const choice = selectedChoice();
+              if (choice === 'goldhen' || choice === 'nexhen') return choice;
+              try {
+                const saved = localStorage.getItem(PAYLOAD_KEY);
+                if (saved === 'goldhen' || saved === 'nexhen') return saved;
+              } catch (err) {
+                // storage can be unavailable; use the safe default
+              }
+              return 'goldhen';
+            }
+
+            function restorePayload() {
+              // Auto is the default; it resolves to the last explicitly chosen HEN.
+              updatePayloadSummary();
+            }
+
+            function rememberPayload() {
+              const choice = selectedChoice();
+              if (choice === 'goldhen' || choice === 'nexhen') {
+                try {
+                  localStorage.setItem(PAYLOAD_KEY, choice);
+                } catch (err) {
+                  // ignore
+                }
+              }
+              updatePayloadSummary();
+            }
+
+            function readHistory() {"""
+          js, count = re.subn(
+              r"  function selectedPayload\(\) \{.*?\n  function readHistory\(\) \{",
+              payload_functions, js, count=1, flags=re.S)
+          if count != 1:
+              raise SystemExit("Could not patch payload selection and persistence")
+
+          old_params = """    if (payload === 'goldhen') {
+                params.set('payload', 'goldhen.bin');
+                params.set('mode', 'goldhen');
+              } else if (payload === 'hen') {
+                params.set('payload', 'hen.bin');
+                params.delete('mode');
+              } else {
+                params.set('payload', '');
+                params.delete('mode');
+              }
+
+              params.delete('run');"""
+          new_params = """    if (payload === 'goldhen') {
+                params.set('payload', 'goldhen.bin');
+                params.set('mode', 'goldhen');
+              } else if (payload === 'nexhen') {
+                params.set('payload', 'nexhen.bin');
+                params.delete('mode');
+              } else {
+                params.set('payload', '');
+                params.delete('mode');
+              }
+
+              params.delete('run');"""
+          js = replace_once(js, old_params, new_params, "payload URL mapping")
+          js = replace_once(
+              js,
+              "      if (payload_choice === 'goldhen') prefetch('goldhen.bin');\n      else if (payload_choice === 'hen') prefetch('hen.bin');",
+              "      if (payload_choice === 'goldhen') prefetch('goldhen.bin');\n      else if (payload_choice === 'nexhen') prefetch('nexhen.bin');",
+              "NexHEN prefetch")
+          js = replace_once(
+              js,
+              "        const label = selectedPayload() === 'hen' ? 'ps4-hen' : 'GoldHEN';",
+              "        const label = selectedPayload() === 'nexhen' ? 'NexHEN' : 'GoldHEN';",
+              "payload success label")
+
+          old_armed = """    const manual =
+                params.get('menu') === '1' ||
+                params.get('run') === '0' ||
+                params.get('stop') === '1';
+
+              // Auto-start is the default. The one-attempt guard below is what prevents
+              // a restored page from firing a second kernel attempt in the same session.
+              state.armed = !manual;"""
+          new_armed = """    // Never run merely because this page was opened. Only an explicit Start link
+              // carrying run=1 may arm the exploit; menu=1 always remains manual.
+              state.armed = params.get('run') === '1' && params.get('menu') !== '1';"""
+          js = replace_once(js, old_armed, new_armed, "manual-start guard")
+          js = replace_once(
+              js,
+              "    showDetails(false);\n    showLog(false);\n    updatePayloadSummary();\n    renderHistory();",
+              "    showDetails(true);\n    showLog(false);\n    updatePayloadSummary();\n    renderHistory();",
+              "visible HEN options on load")
+          js_path.write_text(js, encoding="utf-8")
+
+          html = html_path.read_text(encoding="utf-8")
+          old_radios = """              <label><input type="radio" name="payload" value="goldhen" checked /><span>GoldHEN</span></label>
+                    <label><input type="radio" name="payload" value="hen" /><span>ps4-hen</span></label>
+                    <label><input type="radio" name="payload" value="none" /><span>none</span></label>"""
+          new_radios = """              <label><input type="radio" name="payload" value="auto" checked /><span>Auto (last HEN)</span></label>
+                    <label><input type="radio" name="payload" value="goldhen" /><span>GoldHEN</span></label>
+                    <label><input type="radio" name="payload" value="nexhen" /><span>NexHEN</span></label>"""
+          html = replace_once(html, old_radios, new_radios, "HEN radio options")
+          html = replace_once(html, "          <div class=\"payload-note\">none = kernel open, no enabler</div>",
+                              "          <div class=\"payload-note\">Auto uses your last explicit HEN choice; first use defaults to GoldHEN.</div>",
+                              "Auto mode explanation")
+          html = replace_once(html, "class=\"icon running\"", "class=\"icon idle\"", "initial idle icon")
+          html = replace_once(html, "<div id=\"status\">Starting...</div>", "<div id=\"status\">Press Start.</div>", "initial idle status")
+          html = replace_once(html, "GoldHEN / ps4-hen", "GoldHEN / NexHEN", "payload step description")
+          html = replace_once(html, "start a payload\n          (GoldHEN by default).", "start the selected HEN payload\n          (GoldHEN or NexHEN).", "combined page description")
+          html = replace_once(html, "src=\"../src/combined.js?v=26\"", "src=\"../src/combined.js?v=20261209-1\"", "combined script cache version")
+          html_path.write_text(html, encoding="utf-8")
+
+          # Afterglow loads raw HEN payloads relative to its own page directory.
+          nexhen_source = root / "nexhen/nexHEN-PS4.bin"
+          nexhen_target = root / "afterglow/nexhen.bin"
+          if not nexhen_source.is_file() or nexhen_source.stat().st_size < 100000:
+              raise SystemExit("NexHEN BIN release asset is missing or unexpectedly small")
+          shutil.copyfile(nexhen_source, nexhen_target)
+          if nexhen_target.read_bytes()[:1] != b"\xe9":
+              raise SystemExit("NexHEN BIN is not a raw payload supported by this Afterglow loader")
+
+          # The original /jb/ route now opens the selection screen, never an exploit run.
+          index = index_path.read_text(encoding="utf-8")
+          index = replace_once(
+              index,
+              "'afterglow/combined.html?run=1&v=' + Date.now() + extra",
+              "'afterglow/combined.html?menu=1&v=' + Date.now() + extra",
+              "root route manual launch")
+          index = replace_once(
+              index,
+              "On PS4 14.x the root URL runs the chain automatically. Add\n          <code>?menu=1</code> to keep this page.",
+              "On PS4 14.x the root URL opens the manual launch screen. Choose a HEN and press Start.",
+              "root route instructions")
+          index_path.write_text(index, encoding="utf-8")
+
+          # Fail the build if any of the requested controls or mappings disappear.
+          assert 'value="auto" checked' in html
+          assert 'value="nexhen"' in html
+          assert "params.get('run') === '1'" in js
+          assert "params.set('payload', 'nexhen.bin')" in js
+          assert "Auto → " in js
+          assert "combined.html?menu=1&v=" in index
+          assert nexhen_target.is_file()
+          print("Integrated manual launch, Auto-last-HEN, GoldHEN and NexHEN.")
+          PY
+
           # Keep the original Diagnostics design while fitting its five-column file table.
           python3 - <<'PY'
           from pathlib import Path
@@ -217,7 +397,7 @@ jobs:
           test -s _site/jb/legacy/g2all/index.html
           test -s _site/jb/llama.html
           grep -q 'PS4 Llama AI' _site/jb/index.html
-          grep -q '20261206-1' _site/jb/index.html
+          grep -q '20261209-1' _site/jb/index.html
           python3 - <<'PY'
           import re
           from pathlib import Path
@@ -231,7 +411,12 @@ jobs:
           node --check /tmp/majeed-route-check.js
           node --check _site/jb/src/strategy.js
           node --check _site/jb/src/combined.js
-          grep -q 'MAJEED_BUILD=20261206-1' _site/jb/afterglow/cache.appcache
+          grep -q 'value="auto" checked' _site/jb/afterglow/combined.html
+          grep -q 'value="nexhen"' _site/jb/afterglow/combined.html
+          grep -q "params.get('run') === '1'" _site/jb/src/combined.js
+          grep -q 'nexhen.bin' _site/jb/src/combined.js
+          ! grep -q 'state.armed = !manual' _site/jb/src/combined.js
+          grep -q 'MAJEED_BUILD=20261209-1' _site/jb/afterglow/cache.appcache
           echo "Verified updated exploit at /jb/ and optional PS4 Llama page."
 
       - name: Configure GitHub Pages

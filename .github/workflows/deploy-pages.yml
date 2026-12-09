@@ -309,7 +309,12 @@ jobs:
           html = replace_once(html, "class=\"icon running\"", "class=\"icon idle\"", "initial idle icon")
           html = replace_once(html, "<div id=\"status\">Starting...</div>", "<div id=\"status\">Press Start.</div>", "initial idle status")
           html = replace_once(html, "GoldHEN / ps4-hen", "GoldHEN / NexHEN", "payload step description")
-          html = replace_once(html, "start a payload\n          (GoldHEN by default).", "start the selected HEN payload\n          (GoldHEN or NexHEN).", "combined page description")
+          html, description_count = re.subn(
+              r'starts a payload\s*\(GoldHEN by default\)\.',
+              'starts the selected HEN payload (GoldHEN or NexHEN).',
+              html, count=1)
+          if description_count != 1:
+              raise SystemExit("Could not patch combined page description")
           html = replace_once(html, "src=\"../src/combined.js?v=26\"", "src=\"../src/combined.js?v=20261209-1\"", "combined script cache version")
           html_path.write_text(html, encoding="utf-8")
 

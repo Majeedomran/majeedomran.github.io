@@ -110,7 +110,7 @@ jobs:
           """, encoding="utf-8")
           PY
 
-          # Add NexHEN v1.00 as an optional HEN loader; never auto-load it with the exploit.
+          # Add the official NexHEN bootstrap payload so the combined exploit can launch it automatically.
           mkdir -p _site/jb/nexhen
           curl --fail --location --silent --show-error \
             https://github.com/ItsJokerZz/nexHEN/releases/download/v1.00/nexHEN-PS4.bin \
@@ -147,18 +147,18 @@ jobs:
           <p><a class="btn" href="./nexhen/nexHEN-PS4.bin">Download PS4 BIN (1.63 MB)</a>
           <a class="btn" href="./nexhen/nexHEN-PS4.elf">Download PS4 ELF (1.71 MB)</a></p>
           <h2>How to load on PS4 14.02</h2><ol>
-          <li>Run the existing 14.02 jailbreak first, then wait for GoldHEN to load.</li>
-          <li>From a phone or PC on the same network, use a PS4 payload sender to send <code>nexHEN-PS4.bin</code> to the PS4 IP address on port <code>9090</code> while GoldHEN's BIN Loader is running. Alternatively, send the ELF file to an ELF Loader on port <code>9021</code>.</li>
-          <li>When it loads, open <b>Settings → ★ nexHEN Toolbox</b> or its Quick Menu entry.</li>
+          <li>Open the combined exploit page, choose <b>NexHEN</b>, then press <b>Start</b>.</li>
+          <li>The host injects the official <code>nexHEN-PS4.bin</code> bootstrap. It starts the bundled ELF loader and sends <code>nexHEN-PS4.elf</code> to port <code>9021</code> automatically.</li>
+          <li>Wait for <b>Settings → ★ nexHEN Toolbox</b> or its Quick Menu entry. No phone or manual payload sender is needed.</li>
           </ol>
-          <p class="note"><b>Important:</b> NexHEN is not a jailbreak or exploit. It runs only after a compatible exploit has already been launched. The developer lists PS4 firmware 4.74–14.04. Some HEN functions, including fake PKG support, depend on kstuff. This is an optional manual load; it does not replace or modify the host's automatic exploit/GoldHEN flow.</p>
+          <p class="note"><b>Important:</b> NexHEN is a HEN, not the kernel exploit. The developer lists PS4 firmware 4.74–14.04, which includes 14.02. The combined host starts the official bootstrap after the kernel exploit succeeds. Some HEN functions, including fake PKG support, depend on kstuff.</p>
           <p>Official source: <a href="https://github.com/ItsJokerZz/nexHEN">ItsJokerZz/nexHEN</a> · <a href="https://github.com/ItsJokerZz/nexHEN/releases/tag/v1.00">Release v1.00</a></p>
           <p><a href="index.html?menu=1">Back to PS4 Host</a></p>
           </main></body></html>
           """, encoding="utf-8")
           PY
 
-          # Integrate the HEN choices into the combined 14.02 flow, with manual launch.
+          # Integrate manual launch, Auto-last-HEN, GoldHEN, and the official NexHEN bootstrap.
           python3 - <<'PY'
           from pathlib import Path
           import re
@@ -167,6 +167,8 @@ jobs:
           root = Path("_site/jb")
           js_path = root / "src/combined.js"
           html_path = root / "afterglow/combined.html"
+          fast_path = root / "src/afterglow_fast.js"
+          bridge_path = root / "src/afterglow_bridge.js"
           index_path = root / "index.html"
 
           def replace_once(text, old, new, label):
@@ -176,7 +178,7 @@ jobs:
 
           js = js_path.read_text(encoding="utf-8")
           js = replace_once(js, "  const BUILD = '26';",
-                            "  const BUILD = '20261209-1';", "combined build id")
+                            "  const BUILD = '20261209-2';", "combined build id")
 
           old_summary = """  function updatePayloadSummary() {
               const payload = selectedPayload();
@@ -247,8 +249,8 @@ jobs:
                 params.set('payload', 'goldhen.bin');
                 params.set('mode', 'goldhen');
               } else if (payload === 'nexhen') {
-                params.set('payload', 'goldhen.bin');
-                params.set('mode', 'goldhen');
+                params.set('payload', '../nexhen/nexHEN-PS4.bin');
+                params.set('mode', 'nexhen');
               } else {
                 params.set('payload', '');
                 params.delete('mode');
@@ -259,12 +261,12 @@ jobs:
           js = replace_once(
               js,
               "      if (payload_choice === 'goldhen') prefetch('goldhen.bin');\n      else if (payload_choice === 'hen') prefetch('hen.bin');",
-              "      if (payload_choice === 'goldhen' || payload_choice === 'nexhen') prefetch('goldhen.bin');",
+              "      if (payload_choice === 'goldhen') prefetch('goldhen.bin');\n      else if (payload_choice === 'nexhen') prefetch('../nexhen/nexHEN-PS4.bin');",
               "NexHEN prefetch")
           js = replace_once(
               js,
               "        const label = selectedPayload() === 'hen' ? 'ps4-hen' : 'GoldHEN';",
-              "        const label = selectedPayload() === 'nexhen' ? 'GoldHEN bootstrap' : 'GoldHEN'; if (selectedPayload() === 'nexhen') setHint('Send NexHEN BIN to PS4 port 9090 using a payload sender. See the NexHEN guide.');",
+              "        const label = selectedPayload() === 'nexhen' ? 'NexHEN bootstrap' : 'GoldHEN';",
               "payload success label")
 
           old_armed = """    const manual =
@@ -286,6 +288,55 @@ jobs:
               "visible HEN options on load")
           js_path.write_text(js, encoding="utf-8")
 
+          # NexHEN's official PS4 payload.bin is a position-independent bootstrapper
+          # with its own _start entry. It starts the bundled ELF loader and transfers
+          # the NexHEN ELF to port 9021. Reuse Afterglow's checked mmap/thread runner,
+          # allowing this official bootstrap image through its normal E9-only guard.
+          fast = fast_path.read_text(encoding="utf-8")
+          fast = replace_once(
+              fast,
+              "async function loadPayload(url, preloaded) {",
+              "async function loadPayload(url, preloaded, allowNonJmp) {",
+              "Afterglow payload loader signature")
+          fast = replace_once(
+              fast,
+              """  if (blob[0] !== 0xe9) {
+                say("[p] " + url + " does not start with a jmp -- not a raw payload, refusing");
+                return false;
+              }""",
+              """  if (!allowNonJmp && blob[0] !== 0xe9) {
+                say("[p] " + url + " does not start with a jmp -- not a raw payload, refusing");
+                return false;
+              }
+              if (allowNonJmp) say("[p] using the official nexHEN bootstrap entry point");""",
+              "Afterglow bootstrap format guard")
+          fast = replace_once(
+              fast,
+              """  if (want !== "") {
+                iface.payload = (mode === "goldhen")
+                  ? await loadEnabler(want || "goldhen.bin", k, kbase, hostFree)
+                  : await loadPayload(want || "hen.bin");
+              }""",
+              """  if (want !== "") {
+                if (mode === "goldhen") {
+                  iface.payload = await loadEnabler(want || "goldhen.bin", k, kbase, hostFree);
+                } else if (mode === "nexhen") {
+                  iface.payload = await loadPayload(want || "../nexhen/nexHEN-PS4.bin", null, true);
+                } else {
+                  iface.payload = await loadPayload(want || "hen.bin");
+                }
+              }""",
+              "Afterglow NexHEN mode")
+          fast_path.write_text(fast, encoding="utf-8")
+
+          bridge = bridge_path.read_text(encoding="utf-8")
+          bridge = replace_once(
+              bridge,
+              "import * as Afterglow from './afterglow_fast.js';",
+              "import * as Afterglow from './afterglow_fast.js?v=20261209-2';",
+              "Afterglow module cache version")
+          bridge_path.write_text(bridge, encoding="utf-8")
+
           html = html_path.read_text(encoding="utf-8")
           radio_pattern = re.compile(
               r'<label>\s*<input type="radio" name="payload" value="goldhen" checked\s*/>\s*<span>GoldHEN</span>\s*</label>\s*'
@@ -302,7 +353,7 @@ jobs:
               raise SystemExit("Could not patch HEN radio options")
           html, note_count = re.subn(
               r'<div class="payload-note">.*?</div>',
-              '<div class="payload-note">Auto uses your last HEN choice. NexHEN starts GoldHEN first, then needs a manual send to port 9090.</div>',
+              '<div class="payload-note">Auto uses your last HEN choice. NexHEN runs its official bootstrap and sends the ELF to the built-in loader automatically.</div>',
               html, count=1, flags=re.S)
           if note_count != 1:
               raise SystemExit("Could not patch Auto mode explanation")
@@ -315,7 +366,7 @@ jobs:
               html, count=1)
           if description_count != 1:
               raise SystemExit("Could not patch combined page description")
-          html = replace_once(html, "src=\"../src/combined.js?v=26\"", "src=\"../src/combined.js?v=20261209-1\"", "combined script cache version")
+          html = replace_once(html, "src=\"../src/combined.js?v=26\"", "src=\"../src/combined.js?v=20261209-2\"", "combined script cache version")
           html = replace_once(html, '<a href="#" id="change-payload">change</a>',
                               '<a href="#" id="change-payload">change</a> &nbsp; <a href="../nexhen.html">NexHEN guide</a>',
                               "NexHEN guide link")
@@ -346,14 +397,18 @@ jobs:
           assert 'value="auto" checked' in html
           assert 'value="nexhen"' in html
           assert "params.get('run') === '1'" in js
-          assert "params.set('payload', 'goldhen.bin')" in js
+          assert "params.set('payload', '../nexhen/nexHEN-PS4.bin')" in js
+          assert "params.set('mode', 'nexhen')" in js
           assert "selectedPayload() === 'nexhen'" in js
-          assert "9090" in js
           assert "Auto → " in js
           assert "NexHEN guide" in html
+          assert 'mode === "nexhen"' in fast
+          assert "allowNonJmp" in fast
+          assert "./afterglow_fast.js?v=20261209-2" in bridge
+          assert "manual send" not in html
           assert "combined.html?menu=1&v=" in index
           assert nexhen_source.is_file()
-          print("Integrated manual launch, Auto-last-HEN, GoldHEN and NexHEN.")
+          print("Integrated manual launch, Auto-last-HEN, GoldHEN, and automatic NexHEN bootstrap.")
           PY
 
           # Keep the original Diagnostics design while fitting its five-column file table.

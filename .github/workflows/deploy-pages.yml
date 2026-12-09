@@ -148,7 +148,7 @@ jobs:
           <a class="btn" href="./nexhen/nexHEN-PS4.elf">Download PS4 ELF (1.71 MB)</a></p>
           <h2>How to load on PS4 14.02</h2><ol>
           <li>Run the existing 14.02 jailbreak first, then wait for GoldHEN to load.</li>
-          <li>Use the host's payload sender/BIN loader to send <code>nexHEN-PS4.bin</code> to the PS4 BIN Loader on port <code>9090</code>. Alternatively, send the ELF file to an ELF Loader on port <code>9021</code>.</li>
+          <li>From a phone or PC on the same network, use a PS4 payload sender to send <code>nexHEN-PS4.bin</code> to the PS4 IP address on port <code>9090</code> while GoldHEN's BIN Loader is running. Alternatively, send the ELF file to an ELF Loader on port <code>9021</code>.</li>
           <li>When it loads, open <b>Settings → ★ nexHEN Toolbox</b> or its Quick Menu entry.</li>
           </ol>
           <p class="note"><b>Important:</b> NexHEN is not a jailbreak or exploit. It runs only after a compatible exploit has already been launched. The developer lists PS4 firmware 4.74–14.04. Some HEN functions, including fake PKG support, depend on kstuff. This is an optional manual load; it does not replace or modify the host's automatic exploit/GoldHEN flow.</p>
@@ -247,8 +247,8 @@ jobs:
                 params.set('payload', 'goldhen.bin');
                 params.set('mode', 'goldhen');
               } else if (payload === 'nexhen') {
-                params.set('payload', 'nexhen.bin');
-                params.delete('mode');
+                params.set('payload', 'goldhen.bin');
+                params.set('mode', 'goldhen');
               } else {
                 params.set('payload', '');
                 params.delete('mode');
@@ -259,12 +259,12 @@ jobs:
           js = replace_once(
               js,
               "      if (payload_choice === 'goldhen') prefetch('goldhen.bin');\n      else if (payload_choice === 'hen') prefetch('hen.bin');",
-              "      if (payload_choice === 'goldhen') prefetch('goldhen.bin');\n      else if (payload_choice === 'nexhen') prefetch('nexhen.bin');",
+              "      if (payload_choice === 'goldhen' || payload_choice === 'nexhen') prefetch('goldhen.bin');",
               "NexHEN prefetch")
           js = replace_once(
               js,
               "        const label = selectedPayload() === 'hen' ? 'ps4-hen' : 'GoldHEN';",
-              "        const label = selectedPayload() === 'nexhen' ? 'NexHEN' : 'GoldHEN';",
+              "        const label = selectedPayload() === 'nexhen' ? 'GoldHEN bootstrap' : 'GoldHEN'; if (selectedPayload() === 'nexhen') setHint('Send NexHEN BIN to PS4 port 9090 using a payload sender. See the NexHEN guide.');",
               "payload success label")
 
           old_armed = """    const manual =
@@ -302,7 +302,7 @@ jobs:
               raise SystemExit("Could not patch HEN radio options")
           html, note_count = re.subn(
               r'<div class="payload-note">.*?</div>',
-              '<div class="payload-note">Auto uses your last explicit HEN choice; first use defaults to GoldHEN.</div>',
+              '<div class="payload-note">Auto uses your last HEN choice. NexHEN starts GoldHEN first, then needs a manual send to port 9090.</div>',
               html, count=1, flags=re.S)
           if note_count != 1:
               raise SystemExit("Could not patch Auto mode explanation")
@@ -316,16 +316,16 @@ jobs:
           if description_count != 1:
               raise SystemExit("Could not patch combined page description")
           html = replace_once(html, "src=\"../src/combined.js?v=26\"", "src=\"../src/combined.js?v=20261209-1\"", "combined script cache version")
+          html = replace_once(html, '<a href="#" id="change-payload">change</a>',
+                              '<a href="#" id="change-payload">change</a> &nbsp; <a href="../nexhen.html">NexHEN guide</a>',
+                              "NexHEN guide link")
           html_path.write_text(html, encoding="utf-8")
 
-          # Afterglow loads raw HEN payloads relative to its own page directory.
+          # Keep the official NexHEN BIN as a separate download; Afterglow's
+          # current raw-payload loader cannot launch this host-specific BIN format.
           nexhen_source = root / "nexhen/nexHEN-PS4.bin"
-          nexhen_target = root / "afterglow/nexhen.bin"
           if not nexhen_source.is_file() or nexhen_source.stat().st_size < 100000:
               raise SystemExit("NexHEN BIN release asset is missing or unexpectedly small")
-          shutil.copyfile(nexhen_source, nexhen_target)
-          if nexhen_target.read_bytes()[:1] != b"\xe9":
-              raise SystemExit("NexHEN BIN is not a raw payload supported by this Afterglow loader")
 
           # The original /jb/ route now opens the selection screen, never an exploit run.
           index = index_path.read_text(encoding="utf-8")
@@ -429,7 +429,9 @@ jobs:
           grep -q 'value="auto" checked' _site/jb/afterglow/combined.html
           grep -q 'value="nexhen"' _site/jb/afterglow/combined.html
           grep -q "params.get('run') === '1'" _site/jb/src/combined.js
-          grep -q 'nexhen.bin' _site/jb/src/combined.js
+          grep -q 'GoldHEN bootstrap' _site/jb/src/combined.js
+          grep -q '9090' _site/jb/src/combined.js
+          grep -q 'NexHEN guide' _site/jb/afterglow/combined.html
           ! grep -q 'state.armed = !manual' _site/jb/src/combined.js
           grep -q 'MAJEED_BUILD=20261209-1' _site/jb/afterglow/cache.appcache
           echo "Verified updated exploit at /jb/ and optional PS4 Llama page."

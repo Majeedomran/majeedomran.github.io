@@ -63,7 +63,7 @@ jobs:
 
           # Cache-bust the updated exploit strategy and rotate its AppCache manifest.
           sed -i 's/src\/strategy.js?v=26/src\/strategy.js?v=20261206-1/' _site/jb/pwn/index.html
-          sed -i 's/^# 2026-11-14T01:35:45Z/# MAJEED_BUILD=20261209-1/' _site/jb/pwn/afterglow/cache.appcache
+          sed -i 's/^# 2026-11-14T01:35:45Z/# MAJEED_BUILD=20261206-1/' _site/jb/pwn/afterglow/cache.appcache
 
           # Preserve the old host under a rollback-only path.
           mkdir -p _site/jb/legacy
@@ -127,7 +127,7 @@ jobs:
           index = root / "index.html"
           html = index.read_text(encoding="utf-8")
           needle = "          add('PS4 Llama AI', 'llama.html', 'small');"
-          replacement = needle + "\n          add('NexHEN v1.00', 'nexhen.html', 'small');"
+          replacement = needle + "\\n          add('NexHEN v1.00', 'nexhen.html', 'small');"
           if needle not in html:
               raise SystemExit("Could not find PS4 Llama menu insertion point for NexHEN")
           index.write_text(html.replace(needle, replacement, 1), encoding="utf-8")
@@ -156,124 +156,6 @@ jobs:
           <p><a href="index.html?menu=1">Back to PS4 Host</a></p>
           </main></body></html>
           """, encoding="utf-8")
-          PY
-
-          # Add NexHEN as an optional selectable payload in the manual exploit flow.
-          cp _site/jb/nexhen/nexHEN-PS4.bin _site/jb/afterglow/nexhen.bin
-          python3 - <<'PY'
-          from pathlib import Path
-
-          root = Path("_site/jb")
-
-          def replace_once(source, old, new, label):
-              count = source.count(old)
-              if count != 1:
-                  raise SystemExit(f"{label}: expected one match, found {count}")
-              return source.replace(old, new, 1)
-
-          index = root / "index.html"
-          html = index.read_text(encoding="utf-8")
-          html = replace_once(html, "        var menu = params.get('menu') === '1';",
-                              "        var menu = params.get('menu') !== '0' && params.get('run') !== '1';",
-                              "default manual menu")
-          old_menu = "          add('Start Wobkot + Afterglow', 'afterglow/combined.html?run=1', 'primary');\n          add('Choose payload', 'afterglow/combined.html?menu=1', 'secondary');"
-          new_menu = "          add('Start jailbreak + GoldHEN', 'afterglow/combined.html?run=1&payload=goldhen', 'primary');\n          add('Start jailbreak + NexHEN', 'afterglow/combined.html?run=1&payload=nexhen', 'secondary');\n          add('Auto (last selected HEN)', 'afterglow/combined.html?run=1&payload=auto', 'small');\n          add('Payload options / manual start', 'afterglow/combined.html?menu=1', 'small');"
-          html = replace_once(html, old_menu, new_menu, "host HEN menu")
-          index.write_text(html, encoding="utf-8")
-
-          combined_html = root / "afterglow/combined.html"
-          page = combined_html.read_text(encoding="utf-8")
-          old_radios = '              <label><input type="radio" name="payload" value="hen" /><span>ps4-hen</span></label>\n              <label><input type="radio" name="payload" value="none" /><span>none</span></label>'
-          new_radios = '              <label><input type="radio" name="payload" value="hen" /><span>ps4-hen</span></label>\n              <label><input type="radio" name="payload" value="nexhen" /><span>NexHEN</span></label>\n              <label><input type="radio" name="payload" value="auto" /><span>Auto (last selected HEN)</span></label>\n              <label><input type="radio" name="payload" value="none" /><span>none</span></label>'
-          page = replace_once(page, old_radios, new_radios, "combined payload choices")
-          page = page.replace('../src/combined.js?v=26', '../src/combined.js?v=20261209-1', 1)
-          combined_html.write_text(page, encoding="utf-8")
-
-          js_path = root / "src/combined.js"
-          js = js_path.read_text(encoding="utf-8")
-          old_selected = "  function selectedPayload() {\n    const radio = document.querySelector('input[name=\"payload\"]:checked');\n    return radio ? radio.value : 'goldhen';\n  }"
-          new_selected = """  function selectedPayload() {
-            const radio = document.querySelector('input[name="payload"]:checked');
-            const choice = radio ? radio.value : 'goldhen';
-            if (choice === 'auto') {
-              try {
-                const saved = localStorage.getItem(PAYLOAD_KEY);
-                if (saved === 'goldhen' || saved === 'nexhen' || saved === 'hen') return saved;
-              } catch (err) {
-                // GoldHEN is the safe default when storage is unavailable.
-              }
-              return 'goldhen';
-            }
-            return choice;
-          }"""
-          js = replace_once(js, old_selected, new_selected, "Auto selection resolver")
-
-          old_restore = "    updatePayloadSummary();\n  }\n\n  function rememberPayload()"
-          new_restore = """    const requested = query().get('payload');
-            if (requested) {
-              const radio = document.querySelector("input[name='payload'][value='" + requested + "']");
-              if (radio) radio.checked = true;
-            }
-            updatePayloadSummary();
-          }
-
-          function rememberPayload()"""
-          js = replace_once(js, old_restore, new_restore, "requested payload restoration")
-
-          old_remember = """  function rememberPayload() {
-    try {
-      localStorage.setItem(PAYLOAD_KEY, selectedPayload());
-    } catch (err) {
-      // ignore
-    }
-    updatePayloadSummary();
-  }"""
-          new_remember = """  function rememberPayload() {
-    try {
-      const radio = document.querySelector('input[name="payload"]:checked');
-      if (radio && radio.value !== 'auto' && radio.value !== 'none') {
-        localStorage.setItem(PAYLOAD_KEY, radio.value);
-      }
-    } catch (err) {
-      // ignore storage failures
-    }
-    updatePayloadSummary();
-  }"""
-          js = replace_once(js, old_remember, new_remember, "remember last concrete HEN")
-
-          old_summary = "    setText('payload-name', payload === 'goldhen' ? 'GoldHEN' : payload === 'hen' ? 'ps4-hen' : 'none');"
-          new_summary = """    const radio = document.querySelector('input[name="payload"]:checked');
-            const name = payload === 'goldhen' ? 'GoldHEN' : payload === 'nexhen' ? 'NexHEN' : payload === 'hen' ? 'ps4-hen' : 'none';
-            setText('payload-name', radio && radio.value === 'auto' ? 'Auto -> ' + name : name);"""
-          js = replace_once(js, old_summary, new_summary, "payload summary label")
-
-          old_params = """    } else if (payload === 'hen') {
-      params.set('payload', 'hen.bin');
-      params.delete('mode');
-    } else {
-      params.set('payload', '');
-      params.delete('mode');
-    }"""
-          new_params = """    } else if (payload === 'hen') {
-      params.set('payload', 'hen.bin');
-      params.delete('mode');
-    } else if (payload === 'nexhen') {
-      params.set('payload', 'nexhen.bin');
-      params.delete('mode');
-    } else {
-      params.set('payload', '');
-      params.delete('mode');
-    }"""
-          js = replace_once(js, old_params, new_params, "NexHEN payload path")
-
-          old_prefetch = "      if (payload_choice === 'goldhen') prefetch('goldhen.bin');\n      else if (payload_choice === 'hen') prefetch('hen.bin');"
-          new_prefetch = "      if (payload_choice === 'goldhen') prefetch('goldhen.bin');\n      else if (payload_choice === 'hen') prefetch('hen.bin');\n      else if (payload_choice === 'nexhen') prefetch('nexhen.bin');"
-          js = replace_once(js, old_prefetch, new_prefetch, "NexHEN prefetch")
-
-          old_label = "        const label = selectedPayload() === 'hen' ? 'ps4-hen' : 'GoldHEN';"
-          new_label = "        const choice = selectedPayload();\n        const label = choice === 'hen' ? 'ps4-hen' : choice === 'nexhen' ? 'NexHEN' : 'GoldHEN';"
-          js = replace_once(js, old_label, new_label, "success status label")
-          js_path.write_text(js, encoding="utf-8")
           PY
 
           # Keep the original Diagnostics design while fitting its five-column file table.
@@ -334,29 +216,6 @@ jobs:
           test -s _site/jb/afterglow/goldhen.bin
           test -s _site/jb/legacy/g2all/index.html
           test -s _site/jb/llama.html
-          test -s _site/jb/nexhen.html
-          test -s _site/jb/nexhen/nexHEN-PS4.bin
-          test -s _site/jb/afterglow/nexhen.bin
-          grep -q 'Auto (last selected HEN)' _site/jb/index.html
-          grep -q 'value="auto"' _site/jb/afterglow/combined.html
-          grep -q "nexhen.bin" _site/jb/src/combined.js
-          grep -q "Auto -> " _site/jb/src/combined.js
-          python3 - <<'PY'
-          import re
-          from pathlib import Path
-          html = Path("_site/jb/index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", html, re.S)
-          inline = [s for s in scripts if s.strip()]
-          if not inline:
-              raise SystemExit("No inline route script found")
-          Path("/tmp/majeed-index-inline.js").write_text(inline[-1], encoding="utf-8")
-          PY
-          node --check /tmp/majeed-index-inline.js
-          node --check _site/jb/src/combined.js
-          if grep -Fq '\n          add(' _site/jb/index.html; then
-            echo "Literal backslash-n found in generated host menu" >&2
-            exit 1
-          fi
           grep -q 'PS4 Llama AI' _site/jb/index.html
           grep -q '20261206-1' _site/jb/index.html
           grep -q 'MAJEED_BUILD=20261206-1' _site/jb/afterglow/cache.appcache

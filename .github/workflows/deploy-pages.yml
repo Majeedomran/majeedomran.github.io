@@ -287,16 +287,25 @@ jobs:
           js_path.write_text(js, encoding="utf-8")
 
           html = html_path.read_text(encoding="utf-8")
-          old_radios = """              <label><input type="radio" name="payload" value="goldhen" checked /><span>GoldHEN</span></label>
-                    <label><input type="radio" name="payload" value="hen" /><span>ps4-hen</span></label>
-                    <label><input type="radio" name="payload" value="none" /><span>none</span></label>"""
-          new_radios = """              <label><input type="radio" name="payload" value="auto" checked /><span>Auto (last HEN)</span></label>
-                    <label><input type="radio" name="payload" value="goldhen" /><span>GoldHEN</span></label>
-                    <label><input type="radio" name="payload" value="nexhen" /><span>NexHEN</span></label>"""
-          html = replace_once(html, old_radios, new_radios, "HEN radio options")
-          html = replace_once(html, "          <div class=\"payload-note\">none = kernel open, no enabler</div>",
-                              "          <div class=\"payload-note\">Auto uses your last explicit HEN choice; first use defaults to GoldHEN.</div>",
-                              "Auto mode explanation")
+          radio_pattern = re.compile(
+              r'<label>\s*<input type="radio" name="payload" value="goldhen" checked\s*/>\s*<span>GoldHEN</span>\s*</label>\s*'
+              r'<label>\s*<input type="radio" name="payload" value="hen"\s*/>\s*<span>ps4-hen</span>\s*</label>\s*'
+              r'<label>\s*<input type="radio" name="payload" value="none"\s*/>\s*<span>none</span>\s*</label>',
+              re.S)
+          new_radios = (
+              '              <label><input type="radio" name="payload" value="auto" checked /><span>Auto (last HEN)</span></label>\n'
+              '              <label><input type="radio" name="payload" value="goldhen" /><span>GoldHEN</span></label>\n'
+              '              <label><input type="radio" name="payload" value="nexhen" /><span>NexHEN</span></label>'
+          )
+          html, radio_count = radio_pattern.subn(new_radios, html, count=1)
+          if radio_count != 1:
+              raise SystemExit("Could not patch HEN radio options")
+          html, note_count = re.subn(
+              r'<div class="payload-note">.*?</div>',
+              '<div class="payload-note">Auto uses your last explicit HEN choice; first use defaults to GoldHEN.</div>',
+              html, count=1, flags=re.S)
+          if note_count != 1:
+              raise SystemExit("Could not patch Auto mode explanation")
           html = replace_once(html, "class=\"icon running\"", "class=\"icon idle\"", "initial idle icon")
           html = replace_once(html, "<div id=\"status\">Starting...</div>", "<div id=\"status\">Press Start.</div>", "initial idle status")
           html = replace_once(html, "GoldHEN / ps4-hen", "GoldHEN / NexHEN", "payload step description")
@@ -320,11 +329,12 @@ jobs:
               "'afterglow/combined.html?run=1&v=' + Date.now() + extra",
               "'afterglow/combined.html?menu=1&v=' + Date.now() + extra",
               "root route manual launch")
-          index = replace_once(
-              index,
-              "On PS4 14.x the root URL runs the chain automatically. Add\n          <code>?menu=1</code> to keep this page.",
+          index, hint_count = re.subn(
+              r'On PS4 14\.x the root URL runs the chain automatically\.\s*Add\s*<code>\?menu=1</code> to keep this page\.',
               "On PS4 14.x the root URL opens the manual launch screen. Choose a HEN and press Start.",
-              "root route instructions")
+              index, count=1)
+          if hint_count != 1:
+              raise SystemExit("Could not update root route instructions")
           index_path.write_text(index, encoding="utf-8")
 
           # Fail the build if any of the requested controls or mappings disappear.

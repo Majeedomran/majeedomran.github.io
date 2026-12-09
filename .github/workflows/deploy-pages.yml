@@ -110,6 +110,54 @@ jobs:
           """, encoding="utf-8")
           PY
 
+          # Add NexHEN v1.00 as an optional HEN loader; never auto-load it with the exploit.
+          mkdir -p _site/jb/nexhen
+          curl --fail --location --silent --show-error \
+            https://github.com/ItsJokerZz/nexHEN/releases/download/v1.00/nexHEN-PS4.bin \
+            --output _site/jb/nexhen/nexHEN-PS4.bin
+          curl --fail --location --silent --show-error \
+            https://github.com/ItsJokerZz/nexHEN/releases/download/v1.00/nexHEN-PS4.elf \
+            --output _site/jb/nexhen/nexHEN-PS4.elf
+          echo "fa80a464ce0a99daf831926438088e914da09039d72177e688a89ad6b68c6e9c  _site/jb/nexhen/nexHEN-PS4.bin" | sha256sum --check -
+          echo "276076fae61dedb43fbb4add98846236ec45a193f1c08712b9d746b142305175  _site/jb/nexhen/nexHEN-PS4.elf" | sha256sum --check -
+
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path("_site/jb")
+          index = root / "index.html"
+          html = index.read_text(encoding="utf-8")
+          needle = "          add('PS4 Llama AI', 'llama.html', 'small');"
+          replacement = needle + "\\n          add('NexHEN v1.00', 'nexhen.html', 'small');"
+          if needle not in html:
+              raise SystemExit("Could not find PS4 Llama menu insertion point for NexHEN")
+          index.write_text(html.replace(needle, replacement, 1), encoding="utf-8")
+
+          (root / "nexhen.html").write_text("""<!doctype html>
+          <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+          <title>MAJEED PS4 HOST - NexHEN</title>
+          <style>
+          body{margin:0;background:#0a0c0f;color:#d8e0ea;font:16px/1.6 Arial,sans-serif}
+          main{max-width:780px;margin:30px auto;padding:22px;background:#111820;border:1px solid #263443;border-radius:14px}
+          h1,h2{color:#eef3f9}a{color:#8fc7ff}code{background:#202a35;padding:3px 6px;border-radius:5px}
+          .note{color:#e9cf8a}.btn{display:inline-block;background:#123426;color:#c3f2d7;padding:11px 14px;margin:5px 5px 5px 0;border-radius:8px;text-decoration:none}
+          li{margin:8px 0}
+          </style></head><body><main>
+          <h1>NexHEN v1.00 — PS4</h1>
+          <p>Optional Homebrew Enabler with a native toolbox, plugin and payload manager, game overlay, cheats and package installer.</p>
+          <p><a class="btn" href="./nexhen/nexHEN-PS4.bin">Download PS4 BIN (1.63 MB)</a>
+          <a class="btn" href="./nexhen/nexHEN-PS4.elf">Download PS4 ELF (1.71 MB)</a></p>
+          <h2>How to load on PS4 14.02</h2><ol>
+          <li>Run the existing 14.02 jailbreak first, then wait for GoldHEN to load.</li>
+          <li>Use the host's payload sender/BIN loader to send <code>nexHEN-PS4.bin</code> to the PS4 BIN Loader on port <code>9090</code>. Alternatively, send the ELF file to an ELF Loader on port <code>9021</code>.</li>
+          <li>When it loads, open <b>Settings → ★ nexHEN Toolbox</b> or its Quick Menu entry.</li>
+          </ol>
+          <p class="note"><b>Important:</b> NexHEN is not a jailbreak or exploit. It runs only after a compatible exploit has already been launched. The developer lists PS4 firmware 4.74–14.04. Some HEN functions, including fake PKG support, depend on kstuff. This is an optional manual load; it does not replace or modify the host's automatic exploit/GoldHEN flow.</p>
+          <p>Official source: <a href="https://github.com/ItsJokerZz/nexHEN">ItsJokerZz/nexHEN</a> · <a href="https://github.com/ItsJokerZz/nexHEN/releases/tag/v1.00">Release v1.00</a></p>
+          <p><a href="index.html?menu=1">Back to PS4 Host</a></p>
+          </main></body></html>
+          """, encoding="utf-8")
+          PY
+
           # Keep the original Diagnostics design while fitting its five-column file table.
           python3 - <<'PY'
           from pathlib import Path

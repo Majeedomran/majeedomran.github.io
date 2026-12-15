@@ -142,6 +142,18 @@
   ],
   "payloads": [
     {
+      "name": "nexHEN",
+      "name_en": "nexHEN",
+      "version": "1.10",
+      "status": "experimental",
+      "description": "مُمكّن Homebrew بديل لـ PS4 وPS5، وليس جلبريكاً مستقلاً. إصدار 1.10 يتضمن إصلاحات لتحميل Payloads وPlugins وملفات SELF/ELF وتحسينات لأدوات النظام. ملف PS4 BIN متاح للتنزيل من الإصدار الرسمي. التوافق المعلن في README من 4.74 إلى 14.04، لكن لا يعني ذلك أن كل الوظائف اختُبرت على كل جهاز؛ استخدمه كخيار تجريبي وليس بديلاً مضموناً عن GoldHEN.",
+      "description_en": "Alternative homebrew enabler for PS4 and PS5, not a standalone jailbreak. Version 1.10 includes fixes for payloads, plugins, SELF/ELF loading and system tools. Official PS4 BIN download is available. The README lists PS4 firmware 4.74–14.04, but that does not mean every feature is tested on every console; treat it as experimental, not a guaranteed GoldHEN replacement.",
+      "firmware": "PS4 4.74–14.04 حسب README الرسمي؛ الوظائف قد تختلف حسب الجهاز والفيرموير.",
+      "firmware_en": "PS4 4.74–14.04 according to the official README; feature compatibility may vary by console and firmware.",
+      "sourceUrl": "https://github.com/ItsJokerZz/nexHEN/releases/tag/v1.10",
+      "downloadUrl": "https://github.com/ItsJokerZz/nexHEN/releases/download/v1.10/nexHEN-PS4.bin"
+    },
+    {
       "name": "GoldHEN",
       "version": "2.4b18",
       "status": "unverified",

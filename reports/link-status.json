@@ -1,15 +1,51 @@
 {
   "schemaVersion": 1,
   "application": "M4 HUB",
-  "checkedAt": "2026-12-14T22:58:33.203881+00:00",
+  "checkedAt": "2026-12-15T11:03:19.926566+00:00",
   "policy": "Checks HTTPS source/download URLs only; does not download files or certify safety, authenticity, or firmware compatibility.",
   "summary": {
-    "total": 145,
-    "reachable": 122,
+    "total": 170,
+    "reachable": 147,
     "httpErrors": 1,
     "needsReview": 22
   },
   "results": [
+    {
+      "url": "https://github.com/ItsJokerZz/nexHEN/releases/tag/v1.10",
+      "references": [
+        {
+          "section": "payloads",
+          "name": "nexHEN",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 206,
+      "checkedUrl": "https://github.com/ItsJokerZz/nexHEN/releases/tag/v1.10",
+      "redirects": []
+    },
+    {
+      "url": "https://github.com/ItsJokerZz/nexHEN/releases/download/v1.10/nexHEN-PS4.bin",
+      "references": [
+        {
+          "section": "payloads",
+          "name": "nexHEN",
+          "field": "downloadUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 206,
+      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1404221918/ee01bb83-784d-462a-bf05-1151476c04fa?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A36%3A56Z&rscd=attachment%3B+filename%3DnexHEN-PS4.bin&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A36%3A48Z&ske=2026-12-15T11%3A36%3A56Z&sks=b&skv=2018-11-09&sig=%2BJvSV8V0INUhW4kM9xq217SwD4PaIHQoBhmxfb3%2FGC8%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg0OSwibmJmIjoxNzk3MzMyNTQ5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.Hw6DptetYeROuYQ-sl_KnH4Dz7IuMWgmTV1aKyUPLD4&response-content-disposition=attachment%3B%20filename%3DnexHEN-PS4.bin&response-content-type=application%2Foctet-stream",
+      "redirects": [
+        {
+          "from": "https://github.com/ItsJokerZz/nexHEN/releases/download/v1.10/nexHEN-PS4.bin",
+          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/1404221918/ee01bb83-784d-462a-bf05-1151476c04fa?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A36%3A56Z&rscd=attachment%3B+filename%3DnexHEN-PS4.bin&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A36%3A48Z&ske=2026-12-15T11%3A36%3A56Z&sks=b&skv=2018-11-09&sig=%2BJvSV8V0INUhW4kM9xq217SwD4PaIHQoBhmxfb3%2FGC8%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg0OSwibmJmIjoxNzk3MzMyNTQ5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.Hw6DptetYeROuYQ-sl_KnH4Dz7IuMWgmTV1aKyUPLD4&response-content-disposition=attachment%3B%20filename%3DnexHEN-PS4.bin&response-content-type=application%2Foctet-stream",
+          "httpStatus": 302
+        }
+      ]
+    },
     {
       "url": "https://github.com/GoldHEN/GoldHEN/releases",
       "references": [
@@ -142,7 +178,7 @@
       "ok": false,
       "status": "access_blocked",
       "httpStatus": 403,
-      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1369289735/1b7cdf33-6516-418d-933a-ab29422f925e?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A35%3A36Z&rscd=attachment%3B+filename%3Dfan_control.elf&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A35%3A36Z&ske=2026-12-14T23%3A35%3A36Z&sks=b&skv=2018-11-09&sig=%2F2piS9tKB7Wc1jUbVznYTgqLyB9p2VIvHCjhz6eFOWw%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTM5OCwibmJmIjoxNzk3Mjg5MDk4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.Ft-CQuLxe35Ay_yTWcwAFZ7P_gBLwbMsBVKGb5W5oKk&response-content-disposition=attachment%3B%20filename%3Dfan_control.elf&response-content-type=application%2Foctet-stream",
+      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1369289735/1b7cdf33-6516-418d-933a-ab29422f925e?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A38%3A16Z&rscd=attachment%3B+filename%3Dfan_control.elf&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A37%3A36Z&ske=2026-12-15T11%3A38%3A16Z&sks=b&skv=2018-11-09&sig=86IY0t%2BJWJ%2Ff1NDImdhpjG2T8NyQmb44t0o2ndQLuJ8%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg1MiwibmJmIjoxNzk3MzMyNTUyLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.EnrA3iwSf8FjSqPuithNFbjq1AQh2SQWJm8-gWM3IZQ&response-content-disposition=attachment%3B%20filename%3Dfan_control.elf&response-content-type=application%2Foctet-stream",
       "redirects": [
         {
           "from": "https://store.brewology.com/dl/6150/fan_control.elf",
@@ -151,7 +187,7 @@
         },
         {
           "from": "https://github.com/grimstatic/payload-fan-control-ps4/releases/download/V1.1/fan_control.elf",
-          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/1369289735/1b7cdf33-6516-418d-933a-ab29422f925e?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A35%3A36Z&rscd=attachment%3B+filename%3Dfan_control.elf&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A35%3A36Z&ske=2026-12-14T23%3A35%3A36Z&sks=b&skv=2018-11-09&sig=%2F2piS9tKB7Wc1jUbVznYTgqLyB9p2VIvHCjhz6eFOWw%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTM5OCwibmJmIjoxNzk3Mjg5MDk4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.Ft-CQuLxe35Ay_yTWcwAFZ7P_gBLwbMsBVKGb5W5oKk&response-content-disposition=attachment%3B%20filename%3Dfan_control.elf&response-content-type=application%2Foctet-stream",
+          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/1369289735/1b7cdf33-6516-418d-933a-ab29422f925e?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A38%3A16Z&rscd=attachment%3B+filename%3Dfan_control.elf&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A37%3A36Z&ske=2026-12-15T11%3A38%3A16Z&sks=b&skv=2018-11-09&sig=86IY0t%2BJWJ%2Ff1NDImdhpjG2T8NyQmb44t0o2ndQLuJ8%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg1MiwibmJmIjoxNzk3MzMyNTUyLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.EnrA3iwSf8FjSqPuithNFbjq1AQh2SQWJm8-gWM3IZQ&response-content-disposition=attachment%3B%20filename%3Dfan_control.elf&response-content-type=application%2Foctet-stream",
           "httpStatus": 302
         }
       ]
@@ -288,7 +324,7 @@
       "ok": true,
       "status": "reachable",
       "httpStatus": 206,
-      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/427692744/106823cf-621f-4504-9b95-490a8ba59a6f?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A40%3A22Z&rscd=attachment%3B+filename%3DIV0000-APOL00004_00-APOLLO0000000PS4.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A39%3A35Z&ske=2026-12-14T23%3A40%3A22Z&sks=b&skv=2018-11-09&sig=pwhqmgNFKQ8qK7sMQPRVZU5RJkoqzlcikwdeO0WJ%2F%2BA%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI5MDg5OCwibmJmIjoxNzk3Mjg5MDk4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.HszorWV9ZIyaYkZjy9odcxnCgIavK3hakjNpKJj06ns&response-content-disposition=attachment%3B%20filename%3DIV0000-APOL00004_00-APOLLO0000000PS4.pkg&response-content-type=application%2Foctet-stream",
+      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/427692744/106823cf-621f-4504-9b95-490a8ba59a6f?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A36%3A46Z&rscd=attachment%3B+filename%3DIV0000-APOL00004_00-APOLLO0000000PS4.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A36%3A36Z&ske=2026-12-15T11%3A36%3A46Z&sks=b&skv=2018-11-09&sig=MW36qSi6r3eCaw57Kd0zC%2FTo7gY0F4Yn0X7Hq%2BWGsXs%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzNDM1NSwibmJmIjoxNzk3MzMyNTU1LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.mv8twcaS_S7t1-zrIxL0ljM-6pK7i5zy_iOqnKuuZZQ&response-content-disposition=attachment%3B%20filename%3DIV0000-APOL00004_00-APOLLO0000000PS4.pkg&response-content-type=application%2Foctet-stream",
       "redirects": [
         {
           "from": "https://store.brewology.com/dl/5906/IV0000-APOL00004_00-APOLLO0000000PS4.pkg",
@@ -297,7 +333,7 @@
         },
         {
           "from": "https://github.com/bucanero/apollo-ps4/releases/download/v2.4.0/IV0000-APOL00004_00-APOLLO0000000PS4.pkg",
-          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/427692744/106823cf-621f-4504-9b95-490a8ba59a6f?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A40%3A22Z&rscd=attachment%3B+filename%3DIV0000-APOL00004_00-APOLLO0000000PS4.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A39%3A35Z&ske=2026-12-14T23%3A40%3A22Z&sks=b&skv=2018-11-09&sig=pwhqmgNFKQ8qK7sMQPRVZU5RJkoqzlcikwdeO0WJ%2F%2BA%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI5MDg5OCwibmJmIjoxNzk3Mjg5MDk4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.HszorWV9ZIyaYkZjy9odcxnCgIavK3hakjNpKJj06ns&response-content-disposition=attachment%3B%20filename%3DIV0000-APOL00004_00-APOLLO0000000PS4.pkg&response-content-type=application%2Foctet-stream",
+          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/427692744/106823cf-621f-4504-9b95-490a8ba59a6f?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A36%3A46Z&rscd=attachment%3B+filename%3DIV0000-APOL00004_00-APOLLO0000000PS4.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A36%3A36Z&ske=2026-12-15T11%3A36%3A46Z&sks=b&skv=2018-11-09&sig=MW36qSi6r3eCaw57Kd0zC%2FTo7gY0F4Yn0X7Hq%2BWGsXs%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzNDM1NSwibmJmIjoxNzk3MzMyNTU1LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.mv8twcaS_S7t1-zrIxL0ljM-6pK7i5zy_iOqnKuuZZQ&response-content-disposition=attachment%3B%20filename%3DIV0000-APOL00004_00-APOLLO0000000PS4.pkg&response-content-type=application%2Foctet-stream",
           "httpStatus": 302
         }
       ]
@@ -344,7 +380,7 @@
       "ok": true,
       "status": "reachable",
       "httpStatus": 206,
-      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/597518713/21287dad-5a51-45d8-bbae-53bc89e50bcd?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A36%3A11Z&rscd=attachment%3B+filename%3Dezremote_client.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A35%3A38Z&ske=2026-12-14T23%3A36%3A11Z&sks=b&skv=2018-11-09&sig=hXVUBxbrRhAd3X%2Bez30OfBw26HIKsJp9s0PHtP42Lxs%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI5MDg5OCwibmJmIjoxNzk3Mjg5MDk4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.HszorWV9ZIyaYkZjy9odcxnCgIavK3hakjNpKJj06ns&response-content-disposition=attachment%3B%20filename%3Dezremote_client.pkg&response-content-type=application%2Foctet-stream",
+      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/597518713/21287dad-5a51-45d8-bbae-53bc89e50bcd?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A57%3A55Z&rscd=attachment%3B+filename%3Dezremote_client.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A57%3A32Z&ske=2026-12-15T11%3A57%3A55Z&sks=b&skv=2018-11-09&sig=UdILlk23Cfy4yja0ftvJRfbo3ajinMwvcEusjaRQZbo%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzNDM1NiwibmJmIjoxNzk3MzMyNTU2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.QwpYKK4hsewl6-TdTXyPYGFGRnOKVleNEd1YoR2kuPA&response-content-disposition=attachment%3B%20filename%3Dezremote_client.pkg&response-content-type=application%2Foctet-stream",
       "redirects": [
         {
           "from": "https://store.brewology.com/dl/15781/ezremote_client.pkg",
@@ -353,7 +389,7 @@
         },
         {
           "from": "https://github.com/cy33hc/ps4-ezremote-client/releases/download/2.11/ezremote_client.pkg",
-          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/597518713/21287dad-5a51-45d8-bbae-53bc89e50bcd?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A36%3A11Z&rscd=attachment%3B+filename%3Dezremote_client.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A35%3A38Z&ske=2026-12-14T23%3A36%3A11Z&sks=b&skv=2018-11-09&sig=hXVUBxbrRhAd3X%2Bez30OfBw26HIKsJp9s0PHtP42Lxs%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI5MDg5OCwibmJmIjoxNzk3Mjg5MDk4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.HszorWV9ZIyaYkZjy9odcxnCgIavK3hakjNpKJj06ns&response-content-disposition=attachment%3B%20filename%3Dezremote_client.pkg&response-content-type=application%2Foctet-stream",
+          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/597518713/21287dad-5a51-45d8-bbae-53bc89e50bcd?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A57%3A55Z&rscd=attachment%3B+filename%3Dezremote_client.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A57%3A32Z&ske=2026-12-15T11%3A57%3A55Z&sks=b&skv=2018-11-09&sig=UdILlk23Cfy4yja0ftvJRfbo3ajinMwvcEusjaRQZbo%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzNDM1NiwibmJmIjoxNzk3MzMyNTU2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.QwpYKK4hsewl6-TdTXyPYGFGRnOKVleNEd1YoR2kuPA&response-content-disposition=attachment%3B%20filename%3Dezremote_client.pkg&response-content-type=application%2Foctet-stream",
           "httpStatus": 302
         }
       ]
@@ -417,14 +453,14 @@
           "field": "downloadUrl"
         }
       ],
-      "ok": false,
-      "status": "access_blocked",
-      "httpStatus": 403,
-      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1430051056/9fef6723-31b0-48bf-8064-a6af9ea0bb82?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A39%3A41Z&rscd=attachment%3B+filename%3DPS-MTP-Explorer-2.0.0.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A39%3A13Z&ske=2026-12-14T23%3A39%3A41Z&sks=b&skv=2018-11-09&sig=VhhKZgxHLI%2FLH10r4PsLgVII85FdJORk66AJnz6FDjM%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTM5OCwibmJmIjoxNzk3Mjg5MDk4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.Ft-CQuLxe35Ay_yTWcwAFZ7P_gBLwbMsBVKGb5W5oKk&response-content-disposition=attachment%3B%20filename%3DPS-MTP-Explorer-2.0.0.pkg&response-content-type=application%2Foctet-stream",
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 206,
+      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1430051056/9fef6723-31b0-48bf-8064-a6af9ea0bb82?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A59%3A43Z&rscd=attachment%3B+filename%3DPS-MTP-Explorer-2.0.0.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A59%3A01Z&ske=2026-12-15T11%3A59%3A43Z&sks=b&skv=2018-11-09&sig=Fz4XoCUvfFmZ0bit2RIvDcXMX%2Bk2vn45EELufnsC3%2BM%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg1OCwibmJmIjoxNzk3MzMyNTU4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.UYbhkItW3l2nxNIMo8iF7x19x-y09Lr2O7Hh-UV_7H4&response-content-disposition=attachment%3B%20filename%3DPS-MTP-Explorer-2.0.0.pkg&response-content-type=application%2Foctet-stream",
       "redirects": [
         {
           "from": "https://github.com/nueex/ps-mtp-explorer/releases/download/v2.0.0/PS-MTP-Explorer-2.0.0.pkg",
-          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/1430051056/9fef6723-31b0-48bf-8064-a6af9ea0bb82?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A39%3A41Z&rscd=attachment%3B+filename%3DPS-MTP-Explorer-2.0.0.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A39%3A13Z&ske=2026-12-14T23%3A39%3A41Z&sks=b&skv=2018-11-09&sig=VhhKZgxHLI%2FLH10r4PsLgVII85FdJORk66AJnz6FDjM%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTM5OCwibmJmIjoxNzk3Mjg5MDk4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.Ft-CQuLxe35Ay_yTWcwAFZ7P_gBLwbMsBVKGb5W5oKk&response-content-disposition=attachment%3B%20filename%3DPS-MTP-Explorer-2.0.0.pkg&response-content-type=application%2Foctet-stream",
+          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/1430051056/9fef6723-31b0-48bf-8064-a6af9ea0bb82?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A59%3A43Z&rscd=attachment%3B+filename%3DPS-MTP-Explorer-2.0.0.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A59%3A01Z&ske=2026-12-15T11%3A59%3A43Z&sks=b&skv=2018-11-09&sig=Fz4XoCUvfFmZ0bit2RIvDcXMX%2Bk2vn45EELufnsC3%2BM%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg1OCwibmJmIjoxNzk3MzMyNTU4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.UYbhkItW3l2nxNIMo8iF7x19x-y09Lr2O7Hh-UV_7H4&response-content-disposition=attachment%3B%20filename%3DPS-MTP-Explorer-2.0.0.pkg&response-content-type=application%2Foctet-stream",
           "httpStatus": 302
         }
       ]
@@ -456,7 +492,7 @@
       "ok": false,
       "status": "access_blocked",
       "httpStatus": 403,
-      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1435739581/18433c41-14a9-40a0-b7d3-819056b6b3ba?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A35%3A32Z&rscd=attachment%3B+filename%3DRemotePkgInstallerNextGen-0.0.9.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A35%3A11Z&ske=2026-12-14T23%3A35%3A32Z&sks=b&skv=2018-11-09&sig=%2BtsI%2F%2FKn8%2FjuuTr2I8yMUyklU5FslOMaANGgIA6PbQ0%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTM5OSwibmJmIjoxNzk3Mjg5MDk5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.uhde1qkby1IUyYC72gJScNUDH9UzMKZEUsUGqXL-HlQ&response-content-disposition=attachment%3B%20filename%3DRemotePkgInstallerNextGen-0.0.9.pkg&response-content-type=application%2Foctet-stream",
+      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1435739581/18433c41-14a9-40a0-b7d3-819056b6b3ba?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A46%3A55Z&rscd=attachment%3B+filename%3DRemotePkgInstallerNextGen-0.0.9.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A46%3A06Z&ske=2026-12-15T11%3A46%3A55Z&sks=b&skv=2018-11-09&sig=WsDk018Ga%2Fglo6uQ3t1xWbI78%2BRVg2vo7bwtkInTaWk%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg1OSwibmJmIjoxNzk3MzMyNTU5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.qUs2C81UoLMhjOyrmQR62uYBaMlbeBqgdYQp4qHCrKo&response-content-disposition=attachment%3B%20filename%3DRemotePkgInstallerNextGen-0.0.9.pkg&response-content-type=application%2Foctet-stream",
       "redirects": [
         {
           "from": "https://store.brewology.com/dl/14286/RemotePkgInstallerNextGen-0.0.9.pkg",
@@ -465,7 +501,7 @@
         },
         {
           "from": "https://github.com/AldySan/ps4_remote_pkg_installer_nextgen/releases/download/v0.0.9/RemotePkgInstallerNextGen-0.0.9.pkg",
-          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/1435739581/18433c41-14a9-40a0-b7d3-819056b6b3ba?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A35%3A32Z&rscd=attachment%3B+filename%3DRemotePkgInstallerNextGen-0.0.9.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A35%3A11Z&ske=2026-12-14T23%3A35%3A32Z&sks=b&skv=2018-11-09&sig=%2BtsI%2F%2FKn8%2FjuuTr2I8yMUyklU5FslOMaANGgIA6PbQ0%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTM5OSwibmJmIjoxNzk3Mjg5MDk5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.uhde1qkby1IUyYC72gJScNUDH9UzMKZEUsUGqXL-HlQ&response-content-disposition=attachment%3B%20filename%3DRemotePkgInstallerNextGen-0.0.9.pkg&response-content-type=application%2Foctet-stream",
+          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/1435739581/18433c41-14a9-40a0-b7d3-819056b6b3ba?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A46%3A55Z&rscd=attachment%3B+filename%3DRemotePkgInstallerNextGen-0.0.9.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A46%3A06Z&ske=2026-12-15T11%3A46%3A55Z&sks=b&skv=2018-11-09&sig=WsDk018Ga%2Fglo6uQ3t1xWbI78%2BRVg2vo7bwtkInTaWk%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg1OSwibmJmIjoxNzk3MzMyNTU5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.qUs2C81UoLMhjOyrmQR62uYBaMlbeBqgdYQp4qHCrKo&response-content-disposition=attachment%3B%20filename%3DRemotePkgInstallerNextGen-0.0.9.pkg&response-content-type=application%2Foctet-stream",
           "httpStatus": 302
         }
       ]
@@ -512,11 +548,11 @@
       "ok": true,
       "status": "reachable",
       "httpStatus": 206,
-      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1404785797/66c21301-e869-43c8-af5b-9358d3f023a7?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A40%3A13Z&rscd=attachment%3B+filename%3DDolphinPS4-v04.19.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A40%3A01Z&ske=2026-12-14T23%3A40%3A13Z&sks=b&skv=2018-11-09&sig=HYON27UXO0eSwKpvkysvOvGofPgCCri5YVUSjvAgW5c%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI5MjY5OSwibmJmIjoxNzk3Mjg5MDk5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.A8gPyL0a9Fm25YBA1ycB6gY6Ba1N5FwaVYk6TW_V_tI&response-content-disposition=attachment%3B%20filename%3DDolphinPS4-v04.19.pkg&response-content-type=application%2Foctet-stream",
+      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1404785797/66c21301-e869-43c8-af5b-9358d3f023a7?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A36%3A49Z&rscd=attachment%3B+filename%3DDolphinPS4-v04.19.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A36%3A48Z&ske=2026-12-15T11%3A36%3A49Z&sks=b&skv=2018-11-09&sig=nSZDIytFEQgaawxdWT2jGp9RKLvj27BlEyfunqFqpgI%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzNjE2MCwibmJmIjoxNzk3MzMyNTYwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.fetn7D4PVmK0zThCbriJlVH85JrrJs8hyqZmV0KG68I&response-content-disposition=attachment%3B%20filename%3DDolphinPS4-v04.19.pkg&response-content-type=application%2Foctet-stream",
       "redirects": [
         {
           "from": "https://github.com/iHaiDeeZ/DolphinPS4/releases/download/v04.19/DolphinPS4-v04.19.pkg",
-          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/1404785797/66c21301-e869-43c8-af5b-9358d3f023a7?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A40%3A13Z&rscd=attachment%3B+filename%3DDolphinPS4-v04.19.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A40%3A01Z&ske=2026-12-14T23%3A40%3A13Z&sks=b&skv=2018-11-09&sig=HYON27UXO0eSwKpvkysvOvGofPgCCri5YVUSjvAgW5c%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI5MjY5OSwibmJmIjoxNzk3Mjg5MDk5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.A8gPyL0a9Fm25YBA1ycB6gY6Ba1N5FwaVYk6TW_V_tI&response-content-disposition=attachment%3B%20filename%3DDolphinPS4-v04.19.pkg&response-content-type=application%2Foctet-stream",
+          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/1404785797/66c21301-e869-43c8-af5b-9358d3f023a7?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A36%3A49Z&rscd=attachment%3B+filename%3DDolphinPS4-v04.19.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A36%3A48Z&ske=2026-12-15T11%3A36%3A49Z&sks=b&skv=2018-11-09&sig=nSZDIytFEQgaawxdWT2jGp9RKLvj27BlEyfunqFqpgI%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzNjE2MCwibmJmIjoxNzk3MzMyNTYwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.fetn7D4PVmK0zThCbriJlVH85JrrJs8hyqZmV0KG68I&response-content-disposition=attachment%3B%20filename%3DDolphinPS4-v04.19.pkg&response-content-type=application%2Foctet-stream",
           "httpStatus": 302
         }
       ]
@@ -638,11 +674,11 @@
       "ok": true,
       "status": "reachable",
       "httpStatus": 206,
-      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/737915296/a0cf3879-3d6d-4c45-b2a6-31e706c1a154?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A35%3A28Z&rscd=attachment%3B+filename%3DIV0000-GOLD00777_00-GOLDCHEATS000PS4.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A35%3A19Z&ske=2026-12-14T23%3A35%3A28Z&sks=b&skv=2018-11-09&sig=rA2u5Qg%2FoM0UqKlI8xu1mZrRh7Wtvj9IDAIxjNkhkII%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI5MDg5OSwibmJmIjoxNzk3Mjg5MDk5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.Fuk3IoMa4Uq2WEPruJyuyOtXpQoBGGKGYV09hPDXYog&response-content-disposition=attachment%3B%20filename%3DIV0000-GOLD00777_00-GOLDCHEATS000PS4.pkg&response-content-type=application%2Foctet-stream",
+      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/737915296/a0cf3879-3d6d-4c45-b2a6-31e706c1a154?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A36%3A59Z&rscd=attachment%3B+filename%3DIV0000-GOLD00777_00-GOLDCHEATS000PS4.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A36%3A23Z&ske=2026-12-15T11%3A36%3A59Z&sks=b&skv=2018-11-09&sig=sRtGNHpYiYXTUdKjrSFzd9reP9%2BbTC1%2FY0HWB4tTLB8%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzNDM2MywibmJmIjoxNzk3MzMyNTYzLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.RWWFajHNHjtJc569vytzyztx30Fz-lYNLPW7DhdOwSo&response-content-disposition=attachment%3B%20filename%3DIV0000-GOLD00777_00-GOLDCHEATS000PS4.pkg&response-content-type=application%2Foctet-stream",
       "redirects": [
         {
           "from": "https://github.com/GoldHEN/GoldHEN_Cheat_Manager/releases/download/v1.1.4/IV0000-GOLD00777_00-GOLDCHEATS000PS4.pkg",
-          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/737915296/a0cf3879-3d6d-4c45-b2a6-31e706c1a154?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A35%3A28Z&rscd=attachment%3B+filename%3DIV0000-GOLD00777_00-GOLDCHEATS000PS4.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A35%3A19Z&ske=2026-12-14T23%3A35%3A28Z&sks=b&skv=2018-11-09&sig=rA2u5Qg%2FoM0UqKlI8xu1mZrRh7Wtvj9IDAIxjNkhkII%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI5MDg5OSwibmJmIjoxNzk3Mjg5MDk5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.Fuk3IoMa4Uq2WEPruJyuyOtXpQoBGGKGYV09hPDXYog&response-content-disposition=attachment%3B%20filename%3DIV0000-GOLD00777_00-GOLDCHEATS000PS4.pkg&response-content-type=application%2Foctet-stream",
+          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/737915296/a0cf3879-3d6d-4c45-b2a6-31e706c1a154?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A36%3A59Z&rscd=attachment%3B+filename%3DIV0000-GOLD00777_00-GOLDCHEATS000PS4.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A36%3A23Z&ske=2026-12-15T11%3A36%3A59Z&sks=b&skv=2018-11-09&sig=sRtGNHpYiYXTUdKjrSFzd9reP9%2BbTC1%2FY0HWB4tTLB8%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzNDM2MywibmJmIjoxNzk3MzMyNTYzLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.RWWFajHNHjtJc569vytzyztx30Fz-lYNLPW7DhdOwSo&response-content-disposition=attachment%3B%20filename%3DIV0000-GOLD00777_00-GOLDCHEATS000PS4.pkg&response-content-type=application%2Foctet-stream",
           "httpStatus": 302
         }
       ]
@@ -767,11 +803,6 @@
         },
         {
           "section": "localizedGames",
-          "name": "Assassin's Creed Valhalla",
-          "field": "sourceUrl"
-        },
-        {
-          "section": "localizedGames",
           "name": "Batman: The Telltale Series",
           "field": "sourceUrl"
         },
@@ -812,22 +843,12 @@
         },
         {
           "section": "localizedGames",
-          "name": "Resident Evil 2",
-          "field": "sourceUrl"
-        },
-        {
-          "section": "localizedGames",
           "name": "Resident Evil 3",
           "field": "sourceUrl"
         },
         {
           "section": "localizedGames",
           "name": "Resident Evil 4",
-          "field": "sourceUrl"
-        },
-        {
-          "section": "localizedGames",
-          "name": "Resident Evil 7: Biohazard",
           "field": "sourceUrl"
         },
         {
@@ -876,14 +897,14 @@
           "field": "downloadUrl"
         }
       ],
-      "ok": true,
-      "status": "reachable",
-      "httpStatus": 206,
-      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1435760299/6bad6678-16b5-4af2-87d8-89813d9081a8?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A40%3A43Z&rscd=attachment%3B+filename%3Donefamily_companion.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A39%3A57Z&ske=2026-12-14T23%3A40%3A43Z&sks=b&skv=2018-11-09&sig=m3QPvu7%2BYfU6uyeY3kRgfPwyedSCwT5OzgxwTknr%2BRM%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTQwMCwibmJmIjoxNzk3Mjg5MTAwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.hkEEY5lsFG2B2SCNtF7xA5HHCKLZOnp6QSKlniKdsLI&response-content-disposition=attachment%3B%20filename%3Donefamily_companion.pkg&response-content-type=application%2Foctet-stream",
+      "ok": false,
+      "status": "access_blocked",
+      "httpStatus": 403,
+      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1435760299/6bad6678-16b5-4af2-87d8-89813d9081a8?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A37%3A28Z&rscd=attachment%3B+filename%3Donefamily_companion.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A36%3A44Z&ske=2026-12-15T11%3A37%3A28Z&sks=b&skv=2018-11-09&sig=LFuNohvII2MIMxyRCCGtsvlNs9wdaiaBjhPh3WT5bX8%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg2NiwibmJmIjoxNzk3MzMyNTY2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.pTVxeOUK6quR-zufrCjpbq1QvB6ImJd_VenGCTfAIog&response-content-disposition=attachment%3B%20filename%3Donefamily_companion.pkg&response-content-type=application%2Foctet-stream",
       "redirects": [
         {
           "from": "https://github.com/ChiricoG/OneFamily/releases/download/v1.2.3/onefamily_companion.pkg",
-          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/1435760299/6bad6678-16b5-4af2-87d8-89813d9081a8?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A40%3A43Z&rscd=attachment%3B+filename%3Donefamily_companion.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A39%3A57Z&ske=2026-12-14T23%3A40%3A43Z&sks=b&skv=2018-11-09&sig=m3QPvu7%2BYfU6uyeY3kRgfPwyedSCwT5OzgxwTknr%2BRM%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTQwMCwibmJmIjoxNzk3Mjg5MTAwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.hkEEY5lsFG2B2SCNtF7xA5HHCKLZOnp6QSKlniKdsLI&response-content-disposition=attachment%3B%20filename%3Donefamily_companion.pkg&response-content-type=application%2Foctet-stream",
+          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/1435760299/6bad6678-16b5-4af2-87d8-89813d9081a8?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A37%3A28Z&rscd=attachment%3B+filename%3Donefamily_companion.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A36%3A44Z&ske=2026-12-15T11%3A37%3A28Z&sks=b&skv=2018-11-09&sig=LFuNohvII2MIMxyRCCGtsvlNs9wdaiaBjhPh3WT5bX8%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg2NiwibmJmIjoxNzk3MzMyNTY2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.pTVxeOUK6quR-zufrCjpbq1QvB6ImJd_VenGCTfAIog&response-content-disposition=attachment%3B%20filename%3Donefamily_companion.pkg&response-content-type=application%2Foctet-stream",
           "httpStatus": 302
         }
       ]
@@ -915,7 +936,7 @@
       "ok": true,
       "status": "reachable",
       "httpStatus": 206,
-      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1425663668/c33490e8-1d63-4cb3-919f-b7ba34e363df?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A35%3A56Z&rscd=attachment%3B+filename%3DVCFG_v2.36.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A35%3A33Z&ske=2026-12-14T23%3A35%3A56Z&sks=b&skv=2018-11-09&sig=vjzqU7AiAEEWOZ11gdVqm%2FnCOcr6i4nY9ZR1ltCYFXI%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTQwMCwibmJmIjoxNzk3Mjg5MTAwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.hkEEY5lsFG2B2SCNtF7xA5HHCKLZOnp6QSKlniKdsLI&response-content-disposition=attachment%3B%20filename%3DVCFG_v2.36.pkg&response-content-type=application%2Foctet-stream",
+      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1425663668/c33490e8-1d63-4cb3-919f-b7ba34e363df?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A41%3A41Z&rscd=attachment%3B+filename%3DVCFG_v2.36.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A40%3A44Z&ske=2026-12-15T11%3A41%3A41Z&sks=b&skv=2018-11-09&sig=6wpDOpoiC6I%2Bq%2FoT0TEePbDdQHMJ%2B9RWy6ipcNDAzfk%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg2NiwibmJmIjoxNzk3MzMyNTY2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.pTVxeOUK6quR-zufrCjpbq1QvB6ImJd_VenGCTfAIog&response-content-disposition=attachment%3B%20filename%3DVCFG_v2.36.pkg&response-content-type=application%2Foctet-stream",
       "redirects": [
         {
           "from": "https://store.brewology.com/dl/11487/VCFG_v2.36.pkg",
@@ -924,7 +945,7 @@
         },
         {
           "from": "https://github.com/Melnikoff07/vcfg/releases/download/v2.36/VCFG_v2.36.pkg",
-          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/1425663668/c33490e8-1d63-4cb3-919f-b7ba34e363df?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A35%3A56Z&rscd=attachment%3B+filename%3DVCFG_v2.36.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A35%3A33Z&ske=2026-12-14T23%3A35%3A56Z&sks=b&skv=2018-11-09&sig=vjzqU7AiAEEWOZ11gdVqm%2FnCOcr6i4nY9ZR1ltCYFXI%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTQwMCwibmJmIjoxNzk3Mjg5MTAwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.hkEEY5lsFG2B2SCNtF7xA5HHCKLZOnp6QSKlniKdsLI&response-content-disposition=attachment%3B%20filename%3DVCFG_v2.36.pkg&response-content-type=application%2Foctet-stream",
+          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/1425663668/c33490e8-1d63-4cb3-919f-b7ba34e363df?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A41%3A41Z&rscd=attachment%3B+filename%3DVCFG_v2.36.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A40%3A44Z&ske=2026-12-15T11%3A41%3A41Z&sks=b&skv=2018-11-09&sig=6wpDOpoiC6I%2Bq%2FoT0TEePbDdQHMJ%2B9RWy6ipcNDAzfk%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg2NiwibmJmIjoxNzk3MzMyNTY2LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.pTVxeOUK6quR-zufrCjpbq1QvB6ImJd_VenGCTfAIog&response-content-disposition=attachment%3B%20filename%3DVCFG_v2.36.pkg&response-content-type=application%2Foctet-stream",
           "httpStatus": 302
         }
       ]
@@ -1001,7 +1022,7 @@
       "ok": true,
       "status": "reachable",
       "httpStatus": 206,
-      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1149519288/490886d2-1583-4c55-8f15-8e8862745b75?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A39%3A11Z&rscd=attachment%3B+filename%3DSTORM_PS4_PKG_INSTALLER_1.60.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A38%3A28Z&ske=2026-12-14T23%3A39%3A11Z&sks=b&skv=2018-11-09&sig=ASZiSpuSgvr9GzZYjs4hrg%2F73ogQG7Ggp%2Fj3s057Yzs%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI5MDkwMCwibmJmIjoxNzk3Mjg5MTAwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.mIPKiuzT_u9Yj8FtCRx8VmVjPgofBXXzHEarbM3_1hA&response-content-disposition=attachment%3B%20filename%3DSTORM_PS4_PKG_INSTALLER_1.60.pkg&response-content-type=application%2Foctet-stream",
+      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1149519288/490886d2-1583-4c55-8f15-8e8862745b75?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A44%3A09Z&rscd=attachment%3B+filename%3DSTORM_PS4_PKG_INSTALLER_1.60.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A43%3A24Z&ske=2026-12-15T11%3A44%3A09Z&sks=b&skv=2018-11-09&sig=1FaaOXoSDK2cyozcbRophkT9GEJiaIl98xb5jisE2Ro%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzNDM2OCwibmJmIjoxNzk3MzMyNTY4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.ta4MuZoQYsJLn3yPyYfNOuQDL0XmKY1hHzG796T6_Vk&response-content-disposition=attachment%3B%20filename%3DSTORM_PS4_PKG_INSTALLER_1.60.pkg&response-content-type=application%2Foctet-stream",
       "redirects": [
         {
           "from": "https://store.brewology.com/dl/6352/STORM_PS4_PKG_INSTALLER_1.60.pkg",
@@ -1010,7 +1031,7 @@
         },
         {
           "from": "https://github.com/ReiKatari/STORM_PS4_PKG_INSTALLER/releases/download/1.60/STORM_PS4_PKG_INSTALLER_1.60.pkg",
-          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/1149519288/490886d2-1583-4c55-8f15-8e8862745b75?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A39%3A11Z&rscd=attachment%3B+filename%3DSTORM_PS4_PKG_INSTALLER_1.60.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A38%3A28Z&ske=2026-12-14T23%3A39%3A11Z&sks=b&skv=2018-11-09&sig=ASZiSpuSgvr9GzZYjs4hrg%2F73ogQG7Ggp%2Fj3s057Yzs%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI5MDkwMCwibmJmIjoxNzk3Mjg5MTAwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.mIPKiuzT_u9Yj8FtCRx8VmVjPgofBXXzHEarbM3_1hA&response-content-disposition=attachment%3B%20filename%3DSTORM_PS4_PKG_INSTALLER_1.60.pkg&response-content-type=application%2Foctet-stream",
+          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/1149519288/490886d2-1583-4c55-8f15-8e8862745b75?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A44%3A09Z&rscd=attachment%3B+filename%3DSTORM_PS4_PKG_INSTALLER_1.60.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A43%3A24Z&ske=2026-12-15T11%3A44%3A09Z&sks=b&skv=2018-11-09&sig=1FaaOXoSDK2cyozcbRophkT9GEJiaIl98xb5jisE2Ro%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzNDM2OCwibmJmIjoxNzk3MzMyNTY4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.ta4MuZoQYsJLn3yPyYfNOuQDL0XmKY1hHzG796T6_Vk&response-content-disposition=attachment%3B%20filename%3DSTORM_PS4_PKG_INSTALLER_1.60.pkg&response-content-type=application%2Foctet-stream",
           "httpStatus": 302
         }
       ]
@@ -1042,7 +1063,7 @@
       "ok": true,
       "status": "reachable",
       "httpStatus": 206,
-      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1390386378/2a6d2d25-19f4-4043-a39a-caaa8ac4fc6d?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A36%3A02Z&rscd=attachment%3B+filename%3DProCon-0.3-hotfix.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A35%3A51Z&ske=2026-12-14T23%3A36%3A02Z&sks=b&skv=2018-11-09&sig=Nn8H3pqQJe7Aqh1Nvwp5JTatBZnraXo7Y5Hct9nhfLY%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTQwMCwibmJmIjoxNzk3Mjg5MTAwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.hkEEY5lsFG2B2SCNtF7xA5HHCKLZOnp6QSKlniKdsLI&response-content-disposition=attachment%3B%20filename%3DProCon-0.3-hotfix.pkg&response-content-type=application%2Foctet-stream",
+      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1390386378/2a6d2d25-19f4-4043-a39a-caaa8ac4fc6d?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A54%3A55Z&rscd=attachment%3B+filename%3DProCon-0.3-hotfix.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A54%3A06Z&ske=2026-12-15T11%3A54%3A55Z&sks=b&skv=2018-11-09&sig=rDlYKetGGi2jEH4Qin36BUDl5uT4c%2BklG82HpBzTgMM%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg2OCwibmJmIjoxNzk3MzMyNTY4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.C-mKf4iOr7_4D902IATO3vkcOAx8Z4oDlYxe_pNXRb0&response-content-disposition=attachment%3B%20filename%3DProCon-0.3-hotfix.pkg&response-content-type=application%2Foctet-stream",
       "redirects": [
         {
           "from": "https://store.brewology.com/dl/6218/ProCon-0.3-hotfix.pkg",
@@ -1051,7 +1072,7 @@
         },
         {
           "from": "https://github.com/joojofc13-wq/ProCon/releases/download/0.3-hotfix/ProCon-0.3-hotfix.pkg",
-          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/1390386378/2a6d2d25-19f4-4043-a39a-caaa8ac4fc6d?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A36%3A02Z&rscd=attachment%3B+filename%3DProCon-0.3-hotfix.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A35%3A51Z&ske=2026-12-14T23%3A36%3A02Z&sks=b&skv=2018-11-09&sig=Nn8H3pqQJe7Aqh1Nvwp5JTatBZnraXo7Y5Hct9nhfLY%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTQwMCwibmJmIjoxNzk3Mjg5MTAwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.hkEEY5lsFG2B2SCNtF7xA5HHCKLZOnp6QSKlniKdsLI&response-content-disposition=attachment%3B%20filename%3DProCon-0.3-hotfix.pkg&response-content-type=application%2Foctet-stream",
+          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/1390386378/2a6d2d25-19f4-4043-a39a-caaa8ac4fc6d?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A54%3A55Z&rscd=attachment%3B+filename%3DProCon-0.3-hotfix.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A54%3A06Z&ske=2026-12-15T11%3A54%3A55Z&sks=b&skv=2018-11-09&sig=rDlYKetGGi2jEH4Qin36BUDl5uT4c%2BklG82HpBzTgMM%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg2OCwibmJmIjoxNzk3MzMyNTY4LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.C-mKf4iOr7_4D902IATO3vkcOAx8Z4oDlYxe_pNXRb0&response-content-disposition=attachment%3B%20filename%3DProCon-0.3-hotfix.pkg&response-content-type=application%2Foctet-stream",
           "httpStatus": 302
         }
       ]
@@ -1083,7 +1104,7 @@
       "ok": false,
       "status": "access_blocked",
       "httpStatus": 403,
-      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1367653354/ec71f473-2c22-455a-b5b5-4b8f78927329?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A36%3A11Z&rscd=attachment%3B+filename%3Dgoldhen-plugin-manager-v1.1.1.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A35%3A22Z&ske=2026-12-14T23%3A36%3A11Z&sks=b&skv=2018-11-09&sig=D1UJJJCl%2FU%2FR1JeefZPF5xom4Tqm70fcJgYnpRZBTAU%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTQwMCwibmJmIjoxNzk3Mjg5MTAwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.hkEEY5lsFG2B2SCNtF7xA5HHCKLZOnp6QSKlniKdsLI&response-content-disposition=attachment%3B%20filename%3Dgoldhen-plugin-manager-v1.1.1.pkg&response-content-type=application%2Foctet-stream",
+      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1367653354/ec71f473-2c22-455a-b5b5-4b8f78927329?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A36%3A49Z&rscd=attachment%3B+filename%3Dgoldhen-plugin-manager-v1.1.1.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A36%3A45Z&ske=2026-12-15T11%3A36%3A49Z&sks=b&skv=2018-11-09&sig=G%2BmHk9m5nwi%2B3T0dc3RzHnEcJUvMgJrCK2gVTcsfO0o%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg2OSwibmJmIjoxNzk3MzMyNTY5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.0DJgdflnghYG4Y5lynbvblAA85Yy_19cacSG8aB2iZA&response-content-disposition=attachment%3B%20filename%3Dgoldhen-plugin-manager-v1.1.1.pkg&response-content-type=application%2Foctet-stream",
       "redirects": [
         {
           "from": "https://store.brewology.com/dl/6127/goldhen-plugin-manager-v1.1.1.pkg",
@@ -1092,7 +1113,7 @@
         },
         {
           "from": "https://github.com/ezecernadas/goldhen-plugin-manager/releases/download/v1.1.1/goldhen-plugin-manager-v1.1.1.pkg",
-          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/1367653354/ec71f473-2c22-455a-b5b5-4b8f78927329?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A36%3A11Z&rscd=attachment%3B+filename%3Dgoldhen-plugin-manager-v1.1.1.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A35%3A22Z&ske=2026-12-14T23%3A36%3A11Z&sks=b&skv=2018-11-09&sig=D1UJJJCl%2FU%2FR1JeefZPF5xom4Tqm70fcJgYnpRZBTAU%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTQwMCwibmJmIjoxNzk3Mjg5MTAwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.hkEEY5lsFG2B2SCNtF7xA5HHCKLZOnp6QSKlniKdsLI&response-content-disposition=attachment%3B%20filename%3Dgoldhen-plugin-manager-v1.1.1.pkg&response-content-type=application%2Foctet-stream",
+          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/1367653354/ec71f473-2c22-455a-b5b5-4b8f78927329?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A36%3A49Z&rscd=attachment%3B+filename%3Dgoldhen-plugin-manager-v1.1.1.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A36%3A45Z&ske=2026-12-15T11%3A36%3A49Z&sks=b&skv=2018-11-09&sig=G%2BmHk9m5nwi%2B3T0dc3RzHnEcJUvMgJrCK2gVTcsfO0o%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg2OSwibmJmIjoxNzk3MzMyNTY5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.0DJgdflnghYG4Y5lynbvblAA85Yy_19cacSG8aB2iZA&response-content-disposition=attachment%3B%20filename%3Dgoldhen-plugin-manager-v1.1.1.pkg&response-content-type=application%2Foctet-stream",
           "httpStatus": 302
         }
       ]
@@ -1124,7 +1145,7 @@
       "ok": false,
       "status": "access_blocked",
       "httpStatus": 403,
-      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1317313547/e8a6b8b7-d441-4ea2-a232-8c2e56c5d0ee?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A40%3A40Z&rscd=attachment%3B+filename%3DIV0000-BREW00010_00-DROPBEARSSH00000.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A40%3A23Z&ske=2026-12-14T23%3A40%3A40Z&sks=b&skv=2018-11-09&sig=M7uRftiVGnhoWtJ1N4BfI6Axxv%2BIuxK2%2FuKgECDAUX4%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTQwMCwibmJmIjoxNzk3Mjg5MTAwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.hkEEY5lsFG2B2SCNtF7xA5HHCKLZOnp6QSKlniKdsLI&response-content-disposition=attachment%3B%20filename%3DIV0000-BREW00010_00-DROPBEARSSH00000.pkg&response-content-type=application%2Foctet-stream",
+      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/1317313547/e8a6b8b7-d441-4ea2-a232-8c2e56c5d0ee?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A55%3A27Z&rscd=attachment%3B+filename%3DIV0000-BREW00010_00-DROPBEARSSH00000.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A55%3A13Z&ske=2026-12-15T11%3A55%3A27Z&sks=b&skv=2018-11-09&sig=bPOjwg14yIQ8kSiVczkXpUD4udbNchqw6ZEAFKX8GTw%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg2OSwibmJmIjoxNzk3MzMyNTY5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.0DJgdflnghYG4Y5lynbvblAA85Yy_19cacSG8aB2iZA&response-content-disposition=attachment%3B%20filename%3DIV0000-BREW00010_00-DROPBEARSSH00000.pkg&response-content-type=application%2Foctet-stream",
       "redirects": [
         {
           "from": "https://store.brewology.com/dl/6359/IV0000-BREW00010_00-DROPBEARSSH00000.pkg",
@@ -1133,7 +1154,7 @@
         },
         {
           "from": "https://github.com/RuxaXa/ps4-dropbear-ssh/releases/download/v1.07-build57/IV0000-BREW00010_00-DROPBEARSSH00000.pkg",
-          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/1317313547/e8a6b8b7-d441-4ea2-a232-8c2e56c5d0ee?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A40%3A40Z&rscd=attachment%3B+filename%3DIV0000-BREW00010_00-DROPBEARSSH00000.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A40%3A23Z&ske=2026-12-14T23%3A40%3A40Z&sks=b&skv=2018-11-09&sig=M7uRftiVGnhoWtJ1N4BfI6Axxv%2BIuxK2%2FuKgECDAUX4%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTQwMCwibmJmIjoxNzk3Mjg5MTAwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.hkEEY5lsFG2B2SCNtF7xA5HHCKLZOnp6QSKlniKdsLI&response-content-disposition=attachment%3B%20filename%3DIV0000-BREW00010_00-DROPBEARSSH00000.pkg&response-content-type=application%2Foctet-stream",
+          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/1317313547/e8a6b8b7-d441-4ea2-a232-8c2e56c5d0ee?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A55%3A27Z&rscd=attachment%3B+filename%3DIV0000-BREW00010_00-DROPBEARSSH00000.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A55%3A13Z&ske=2026-12-15T11%3A55%3A27Z&sks=b&skv=2018-11-09&sig=bPOjwg14yIQ8kSiVczkXpUD4udbNchqw6ZEAFKX8GTw%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg2OSwibmJmIjoxNzk3MzMyNTY5LCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.0DJgdflnghYG4Y5lynbvblAA85Yy_19cacSG8aB2iZA&response-content-disposition=attachment%3B%20filename%3DIV0000-BREW00010_00-DROPBEARSSH00000.pkg&response-content-type=application%2Foctet-stream",
           "httpStatus": 302
         }
       ]
@@ -1165,7 +1186,7 @@
       "ok": false,
       "status": "access_blocked",
       "httpStatus": 403,
-      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/490433618/a1911bc5-566f-4e01-844c-f0ce0249cca5?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A39%3A49Z&rscd=attachment%3B+filename%3DIV0000-LOAD00044_00-SDL2GLES20000000.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A39%3A31Z&ske=2026-12-14T23%3A39%3A49Z&sks=b&skv=2018-11-09&sig=mkzT8M29chZTWoGCaXbtRiuwmHuRGk3pqjdYMEAuhqI%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTQwMCwibmJmIjoxNzk3Mjg5MTAwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.hkEEY5lsFG2B2SCNtF7xA5HHCKLZOnp6QSKlniKdsLI&response-content-disposition=attachment%3B%20filename%3DIV0000-LOAD00044_00-SDL2GLES20000000.pkg&response-content-type=application%2Foctet-stream",
+      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/490433618/a1911bc5-566f-4e01-844c-f0ce0249cca5?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A36%3A49Z&rscd=attachment%3B+filename%3DIV0000-LOAD00044_00-SDL2GLES20000000.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A36%3A42Z&ske=2026-12-15T11%3A36%3A49Z&sks=b&skv=2018-11-09&sig=JdABePwDgYq5IOAQEUlE1%2B7coEK5PMnzVYj%2BNoa7wqg%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg3MSwibmJmIjoxNzk3MzMyNTcxLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.1WGffM1vlXfb5eH4eTuJmKcJQOiumTObXy52JQiwULI&response-content-disposition=attachment%3B%20filename%3DIV0000-LOAD00044_00-SDL2GLES20000000.pkg&response-content-type=application%2Foctet-stream",
       "redirects": [
         {
           "from": "https://store.brewology.com/dl/5928/IV0000-LOAD00044_00-SDL2GLES20000000.pkg",
@@ -1174,7 +1195,7 @@
         },
         {
           "from": "https://github.com/bucanero/ps4load/releases/download/v0.5.0/IV0000-LOAD00044_00-SDL2GLES20000000.pkg",
-          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/490433618/a1911bc5-566f-4e01-844c-f0ce0249cca5?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A39%3A49Z&rscd=attachment%3B+filename%3DIV0000-LOAD00044_00-SDL2GLES20000000.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A39%3A31Z&ske=2026-12-14T23%3A39%3A49Z&sks=b&skv=2018-11-09&sig=mkzT8M29chZTWoGCaXbtRiuwmHuRGk3pqjdYMEAuhqI%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTQwMCwibmJmIjoxNzk3Mjg5MTAwLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.hkEEY5lsFG2B2SCNtF7xA5HHCKLZOnp6QSKlniKdsLI&response-content-disposition=attachment%3B%20filename%3DIV0000-LOAD00044_00-SDL2GLES20000000.pkg&response-content-type=application%2Foctet-stream",
+          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/490433618/a1911bc5-566f-4e01-844c-f0ce0249cca5?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A36%3A49Z&rscd=attachment%3B+filename%3DIV0000-LOAD00044_00-SDL2GLES20000000.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A36%3A42Z&ske=2026-12-15T11%3A36%3A49Z&sks=b&skv=2018-11-09&sig=JdABePwDgYq5IOAQEUlE1%2B7coEK5PMnzVYj%2BNoa7wqg%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg3MSwibmJmIjoxNzk3MzMyNTcxLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.1WGffM1vlXfb5eH4eTuJmKcJQOiumTObXy52JQiwULI&response-content-disposition=attachment%3B%20filename%3DIV0000-LOAD00044_00-SDL2GLES20000000.pkg&response-content-type=application%2Foctet-stream",
           "httpStatus": 302
         }
       ]
@@ -1206,7 +1227,7 @@
       "ok": false,
       "status": "access_blocked",
       "httpStatus": 403,
-      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/423052703/83262909-b8da-42be-94d3-7e3a66cc5c04?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A40%3A05Z&rscd=attachment%3B+filename%3DIV0000-AZIF00001_00-PS4VIBE000000000.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A39%3A51Z&ske=2026-12-14T23%3A40%3A05Z&sks=b&skv=2018-11-09&sig=FEBLIAAw%2BNbavuGZdXDf%2Fq2f0Oz08EZq5EMenCkOZkQ%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTQwMSwibmJmIjoxNzk3Mjg5MTAxLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.WV8j9w7_RPEMbuTnWbLXGR1TVEgyyetrpXo9tTRZXow&response-content-disposition=attachment%3B%20filename%3DIV0000-AZIF00001_00-PS4VIBE000000000.pkg&response-content-type=application%2Foctet-stream",
+      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/423052703/83262909-b8da-42be-94d3-7e3a66cc5c04?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A40%3A32Z&rscd=attachment%3B+filename%3DIV0000-AZIF00001_00-PS4VIBE000000000.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A40%3A05Z&ske=2026-12-15T11%3A40%3A32Z&sks=b&skv=2018-11-09&sig=nrG8HeKeT80E6anq0oIn1t6V43xPAQep8Kqwxb%2BBNeI%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg3MiwibmJmIjoxNzk3MzMyNTcyLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.iCGb0qIlTS_C29bTAKXeUo6_XcjwovOSl-8f_c0d3oA&response-content-disposition=attachment%3B%20filename%3DIV0000-AZIF00001_00-PS4VIBE000000000.pkg&response-content-type=application%2Foctet-stream",
       "redirects": [
         {
           "from": "https://store.brewology.com/dl/5886/IV0000-AZIF00001_00-PS4VIBE000000000.pkg",
@@ -1215,7 +1236,7 @@
         },
         {
           "from": "https://github.com/Al-Azif/ps4-vibe/releases/download/v1.02/IV0000-AZIF00001_00-PS4VIBE000000000.pkg",
-          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/423052703/83262909-b8da-42be-94d3-7e3a66cc5c04?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A40%3A05Z&rscd=attachment%3B+filename%3DIV0000-AZIF00001_00-PS4VIBE000000000.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A39%3A51Z&ske=2026-12-14T23%3A40%3A05Z&sks=b&skv=2018-11-09&sig=FEBLIAAw%2BNbavuGZdXDf%2Fq2f0Oz08EZq5EMenCkOZkQ%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTQwMSwibmJmIjoxNzk3Mjg5MTAxLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.WV8j9w7_RPEMbuTnWbLXGR1TVEgyyetrpXo9tTRZXow&response-content-disposition=attachment%3B%20filename%3DIV0000-AZIF00001_00-PS4VIBE000000000.pkg&response-content-type=application%2Foctet-stream",
+          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/423052703/83262909-b8da-42be-94d3-7e3a66cc5c04?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A40%3A32Z&rscd=attachment%3B+filename%3DIV0000-AZIF00001_00-PS4VIBE000000000.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A40%3A05Z&ske=2026-12-15T11%3A40%3A32Z&sks=b&skv=2018-11-09&sig=nrG8HeKeT80E6anq0oIn1t6V43xPAQep8Kqwxb%2BBNeI%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg3MiwibmJmIjoxNzk3MzMyNTcyLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.iCGb0qIlTS_C29bTAKXeUo6_XcjwovOSl-8f_c0d3oA&response-content-disposition=attachment%3B%20filename%3DIV0000-AZIF00001_00-PS4VIBE000000000.pkg&response-content-type=application%2Foctet-stream",
           "httpStatus": 302
         }
       ]
@@ -1247,7 +1268,7 @@
       "ok": false,
       "status": "access_blocked",
       "httpStatus": 403,
-      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/350894578/e03fcc00-8c03-11eb-8949-a8741afdbd28?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A31%3A44Z&rscd=attachment%3B+filename%3DIV0000-OFTP00000_00-FTPINSTALLR00000.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A31%3A11Z&ske=2026-12-14T23%3A31%3A44Z&sks=b&skv=2018-11-09&sig=jO2L2ntmWHyoFFWDB%2FmuNpVJwaVN7qJrTCIYac%2FWxjg%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTQwMSwibmJmIjoxNzk3Mjg5MTAxLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.WV8j9w7_RPEMbuTnWbLXGR1TVEgyyetrpXo9tTRZXow&response-content-disposition=attachment%3B%20filename%3DIV0000-OFTP00000_00-FTPINSTALLR00000.pkg&response-content-type=application%2Foctet-stream",
+      "checkedUrl": "https://release-assets.githubusercontent.com/github-production-release-asset/350894578/e03fcc00-8c03-11eb-8949-a8741afdbd28?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A41%3A15Z&rscd=attachment%3B+filename%3DIV0000-OFTP00000_00-FTPINSTALLR00000.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A40%3A40Z&ske=2026-12-15T11%3A41%3A15Z&sks=b&skv=2018-11-09&sig=SRdhXPTyZME2BGlsN%2F%2B3Nl2PiFoFD4cCxtOhrU%2F84A0%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg3MiwibmJmIjoxNzk3MzMyNTcyLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.iCGb0qIlTS_C29bTAKXeUo6_XcjwovOSl-8f_c0d3oA&response-content-disposition=attachment%3B%20filename%3DIV0000-OFTP00000_00-FTPINSTALLR00000.pkg&response-content-type=application%2Foctet-stream",
       "redirects": [
         {
           "from": "https://store.brewology.com/dl/6321/IV0000-OFTP00000_00-FTPINSTALLR00000.pkg",
@@ -1256,7 +1277,7 @@
         },
         {
           "from": "https://github.com/OSM-Made/OrbisFTP/releases/download/1.0/IV0000-OFTP00000_00-FTPINSTALLR00000.pkg",
-          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/350894578/e03fcc00-8c03-11eb-8949-a8741afdbd28?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-14T23%3A31%3A44Z&rscd=attachment%3B+filename%3DIV0000-OFTP00000_00-FTPINSTALLR00000.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-14T22%3A31%3A11Z&ske=2026-12-14T23%3A31%3A44Z&sks=b&skv=2018-11-09&sig=jO2L2ntmWHyoFFWDB%2FmuNpVJwaVN7qJrTCIYac%2FWxjg%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzI4OTQwMSwibmJmIjoxNzk3Mjg5MTAxLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.WV8j9w7_RPEMbuTnWbLXGR1TVEgyyetrpXo9tTRZXow&response-content-disposition=attachment%3B%20filename%3DIV0000-OFTP00000_00-FTPINSTALLR00000.pkg&response-content-type=application%2Foctet-stream",
+          "to": "https://release-assets.githubusercontent.com/github-production-release-asset/350894578/e03fcc00-8c03-11eb-8949-a8741afdbd28?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-12-15T11%3A41%3A15Z&rscd=attachment%3B+filename%3DIV0000-OFTP00000_00-FTPINSTALLR00000.pkg&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-12-15T10%3A40%3A40Z&ske=2026-12-15T11%3A41%3A15Z&sks=b&skv=2018-11-09&sig=SRdhXPTyZME2BGlsN%2F%2B3Nl2PiFoFD4cCxtOhrU%2F84A0%3D&jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmVsZWFzZS1hc3NldHMuZ2l0aHVidXNlcmNvbnRlbnQuY29tIiwia2V5Ijoia2V5MSIsImV4cCI6MTc5NzMzMjg3MiwibmJmIjoxNzk3MzMyNTcyLCJwYXRoIjoicmVsZWFzZWFzc2V0cHJvZHVjdGlvbi5ibG9iLmNvcmUud2luZG93cy5uZXQifQ.iCGb0qIlTS_C29bTAKXeUo6_XcjwovOSl-8f_c0d3oA&response-content-disposition=attachment%3B%20filename%3DIV0000-OFTP00000_00-FTPINSTALLR00000.pkg&response-content-type=application%2Foctet-stream",
           "httpStatus": 302
         }
       ]
@@ -1307,6 +1328,21 @@
       "redirects": []
     },
     {
+      "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-call-of-duty-black-ops-iii",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "Call of Duty Black Ops III",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-call-of-duty-black-ops-iii",
+      "redirects": []
+    },
+    {
       "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-candleman",
       "references": [
         {
@@ -1349,6 +1385,36 @@
       "status": "reachable",
       "httpStatus": 200,
       "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-ea-sports-fc-27",
+      "redirects": []
+    },
+    {
+      "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-god-of-war",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "God of War",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-god-of-war",
+      "redirects": []
+    },
+    {
+      "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-god-of-war-ii",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "God of War II",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-god-of-war-ii",
       "redirects": []
     },
     {
@@ -1412,6 +1478,36 @@
       "redirects": []
     },
     {
+      "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-resident-evil-7-biohazard",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "Resident Evil 7: Biohazard",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-resident-evil-7-biohazard",
+      "redirects": []
+    },
+    {
+      "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-rise-of-the-tomb-raider-20-year",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "Rise of The Tomb Raider 20 Year",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-rise-of-the-tomb-raider-20-year",
+      "redirects": []
+    },
+    {
       "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-the-witcher-3",
       "references": [
         {
@@ -1469,6 +1565,21 @@
       "status": "reachable",
       "httpStatus": 200,
       "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-afterimage",
+      "redirects": []
+    },
+    {
+      "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-alan-wake-remastered",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "Alan Wake Remastered",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-alan-wake-remastered",
       "redirects": []
     },
     {
@@ -1532,6 +1643,51 @@
       "redirects": []
     },
     {
+      "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-assassins-creed-collection",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "Assassin's Creed Collection",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-assassins-creed-collection",
+      "redirects": []
+    },
+    {
+      "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-assassins-creed-valhalla",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "Assassin's Creed Valhalla",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-assassins-creed-valhalla",
+      "redirects": []
+    },
+    {
+      "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-a-way-out",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "A Way Out",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-a-way-out",
+      "redirects": []
+    },
+    {
       "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-batman-arkham-knight",
       "references": [
         {
@@ -1544,6 +1700,21 @@
       "status": "reachable",
       "httpStatus": 200,
       "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-batman-arkham-knight",
+      "redirects": []
+    },
+    {
+      "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-battlefield-v",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "Battlefield V",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-battlefield-v",
       "redirects": []
     },
     {
@@ -1592,6 +1763,36 @@
       "redirects": []
     },
     {
+      "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-call-of-duty-black-ops-6",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "Call of Duty Black Ops 6",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-call-of-duty-black-ops-6",
+      "redirects": []
+    },
+    {
+      "url": "https://ta3reb.com/game/taaryb-laab-call-of-duty-modern-warfare-ii",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "Call of Duty Modern Warfare II",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/taaryb-laab-call-of-duty-modern-warfare-ii",
+      "redirects": []
+    },
+    {
       "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-chernobylite",
       "references": [
         {
@@ -1619,6 +1820,21 @@
       "status": "reachable",
       "httpStatus": 200,
       "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-close-to-the-sun",
+      "redirects": []
+    },
+    {
+      "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-cuphead",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "Cuphead",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-cuphead",
       "redirects": []
     },
     {
@@ -1664,6 +1880,21 @@
       "status": "reachable",
       "httpStatus": 200,
       "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-dicey-dungeons",
+      "redirects": []
+    },
+    {
+      "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-elden-ring-shadow-of-the-erdtree",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "Elden Ring Shadow of The Erdtree",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-elden-ring-shadow-of-the-erdtree",
       "redirects": []
     },
     {
@@ -1757,6 +1988,21 @@
       "redirects": []
     },
     {
+      "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-hitman-game-of-the-year",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "Hitman Game of The Year",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-hitman-game-of-the-year",
+      "redirects": []
+    },
+    {
       "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-hollow-knight-silksong",
       "references": [
         {
@@ -1847,6 +2093,21 @@
       "redirects": []
     },
     {
+      "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-life-is-strange-remastered",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "Life is Strange Remastered",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-life-is-strange-remastered",
+      "redirects": []
+    },
+    {
       "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-life-is-strange-true-colors",
       "references": [
         {
@@ -1874,6 +2135,36 @@
       "status": "reachable",
       "httpStatus": 200,
       "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-little-nightmares-iii-deluxe-edition",
+      "redirects": []
+    },
+    {
+      "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-mafia-2-definitive-edition",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "Mafia 2 Definitive Edition",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-mafia-2-definitive-edition",
+      "redirects": []
+    },
+    {
+      "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-mafia-definitive-edition",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "Mafia Definitive Edition",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-mafia-definitive-edition",
       "redirects": []
     },
     {
@@ -2008,6 +2299,21 @@
       "status": "reachable",
       "httpStatus": 200,
       "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-remnant-from-the-ashes",
+      "redirects": []
+    },
+    {
+      "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-resident-evil-2",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "Resident Evil 2",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-resident-evil-2",
       "redirects": []
     },
     {
@@ -2161,6 +2467,21 @@
       "redirects": []
     },
     {
+      "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-the-evil-within-complete-edition",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "The Evil Within Complete Edition",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-the-evil-within-complete-edition",
+      "redirects": []
+    },
+    {
       "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-the-last-kids-on-earth-and-the-staff-of-doom",
       "references": [
         {
@@ -2206,6 +2527,21 @@
       "redirects": []
     },
     {
+      "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-uncharted-the-lost-legacy",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "Uncharted The Lost Legacy",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-uncharted-the-lost-legacy",
+      "redirects": []
+    },
+    {
       "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-uncharted-the-nathan-drake-collection",
       "references": [
         {
@@ -2221,6 +2557,21 @@
       "redirects": []
     },
     {
+      "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-undertale",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "Undertale",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-undertale",
+      "redirects": []
+    },
+    {
       "url": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-valkyrie-elysium",
       "references": [
         {
@@ -2233,6 +2584,21 @@
       "status": "reachable",
       "httpStatus": 200,
       "checkedUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-valkyrie-elysium",
+      "redirects": []
+    },
+    {
+      "url": "https://ta3reb.com/game/taaryb-laab-watch-dogs-2",
+      "references": [
+        {
+          "section": "localizedGames",
+          "name": "Watch Dogs 2",
+          "field": "sourceUrl"
+        }
+      ],
+      "ok": true,
+      "status": "reachable",
+      "httpStatus": 200,
+      "checkedUrl": "https://ta3reb.com/game/taaryb-laab-watch-dogs-2",
       "redirects": []
     },
     {

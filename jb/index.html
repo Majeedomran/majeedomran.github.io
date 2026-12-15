@@ -296,8 +296,8 @@
           </tbody>
         </table>
         <div class="hint">
-          on ps4 14.x the root url runs the chain automatically. add
-          <code>?menu=1</code> to keep this page.
+          choose an option below to open its original launch page. this page
+          stays available as the selector until you choose an option.
         </div>
         <div class="hint">
           ps4 9.00 - 11.52 needs <code>src/ps4/payload.bin</code>. ps4 12.00+
@@ -370,26 +370,8 @@
           return;
         }
 
-        // The normal path: go straight to the recommended engine. The fast
-        // path is the whole point on 14.x, so no countdown and no extra tap.
-        if (!menu) {
-          var extra = params.get('debug') === '1' ? '&debug=1' : '';
-          var spray = params.get('spray');
-          if (spray === 'fast' || spray === 'original' || spray === 'stable') {
-            extra += '&spray=' + spray;
-          }
-          var sprayBuf = params.get('spraybuf');
-          if (sprayBuf) {
-            extra += '&spraybuf=' + sprayBuf;
-          }
-          var target =
-            route.engine === 'combined'
-              ? 'afterglow/combined.html?run=1&v=' + Date.now() + extra
-              : route.path;
-          location.replace(target);
-          return;
-        }
-
+        // Keep the root page as the selector. The selected engine opens only
+        // after the user explicitly chooses one of the buttons below.
         if (route.engine === 'combined') {
           add('Start Wobkot + Afterglow', 'afterglow/combined.html?run=1', '');
           add('Choose payload', 'afterglow/combined.html?menu=1', 'secondary');

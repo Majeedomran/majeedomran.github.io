@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" manifest="afterglow/combined.appcache">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>ps4 webkit exploit host</title>
+    <title>PS4 HEN Hub — Preview</title>
     <style>
       *,
       *::before,
@@ -147,7 +147,7 @@
         flex-wrap: wrap;
         gap: 10px;
       }
-      a.btn {
+      a.btn,\n      button.btn {
         display: inline-block;
         border: 1px solid var(--text);
         background: var(--text);
@@ -158,19 +158,19 @@
         text-decoration: none;
         cursor: pointer;
       }
-      a.btn.secondary {
+      a.btn.secondary,\n      button.btn.secondary {
         border-color: var(--border);
         background: transparent;
         color: var(--text);
       }
-      a.btn.small {
+      a.btn.small,\n      button.btn.small {
         padding: 8px 12px;
         font-size: 12px;
         border-color: var(--border);
         background: transparent;
         color: var(--muted);
       }
-      a.btn:hover {
+      a.btn:hover,\n      button.btn:hover {
         border-color: var(--muted);
       }
       table {
@@ -241,7 +241,7 @@
 
     <main>
       <section class="panel">
-        <h1>ps4 webkit exploit host</h1>
+        <h1>PS4 HEN Hub</h1>
         <div class="detected" id="detected">detecting console&hellip;</div>
         <div class="detected" id="firmware"></div>
         <p class="plain">
@@ -258,7 +258,7 @@
       </section>
 
       <section class="panel">
-        <h2>firmware</h2>
+        <h2>Firmware information</h2>
         <table>
           <thead>
             <tr>
@@ -316,104 +316,49 @@
       </div>
     </main>
 
-    <script src="src/strategy.js?v=26"></script>
     <script>
       (function () {
         var params = new URLSearchParams(location.search);
-        var ua = navigator.userAgent;
         var detected = document.getElementById('detected');
         var firmware = document.getElementById('firmware');
         var why = document.getElementById('why');
         var actions = document.getElementById('actions');
+        var ps = null;
 
-        if (typeof parsePlayStationUA !== 'function' || typeof routeFor !== 'function') {
-          detected.textContent = 'strategy.js failed to load';
-          why.className = 'why bad';
-          why.textContent = 'Check the server and src/strategy.js.';
-          return;
-        }
-
-        var ps = parsePlayStationUA(ua);
-
-        // Desktop preview: /?console=4&fw=14.02
+        // Desktop-only visual preview: /jb/?console=4&fw=14.02
         if (params.get('console') && params.get('fw')) {
-          var fw = params.get('fw').split('.');
-          ps = {
-            console: Number.parseInt(params.get('console'), 10),
-            major: Number.parseInt(fw[0], 10),
-            minor: Number.parseInt(fw[1] || '0', 16),
-            key: params.get('fw'),
-          };
-        }
-
-        var route = ps ? routeFor(ps.console, ps.major, ps.minor) : null;
-        var menu = params.get('menu') === '1';
-
-        if (!ps) {
-          detected.textContent = 'Open this on the console';
-          why.textContent =
-            'This page routes by the PlayStation user agent. On a desktop use ?console=4&fw=14.02 to preview.';
-          add('Wobkot', 'legacy.html', 'small');
-          add('Afterglow', 'afterglow/index.html', 'small');
-          add('Wobkot + Afterglow options', 'afterglow/combined.html?menu=1', 'small');
-          return;
-        }
-
-        detected.textContent = 'PlayStation ' + ps.console;
-        firmware.textContent = 'firmware ' + versionKey(ps.major, ps.minor);
-
-        if (!route || !route.supported) {
-          why.className = 'why bad';
-          why.textContent = route && route.reason ? route.reason : 'Unsupported console.';
-          add('Self-test', 'primitive-test.html', 'small');
-          add('Diagnostics', 'diag.html', 'small');
-          return;
-        }
-
-        // The normal path: go straight to the recommended engine. The fast
-        // path is the whole point on 14.x, so no countdown and no extra tap.
-        if (!menu) {
-          var extra = params.get('debug') === '1' ? '&debug=1' : '';
-          var spray = params.get('spray');
-          if (spray === 'fast' || spray === 'original' || spray === 'stable') {
-            extra += '&spray=' + spray;
-          }
-          var sprayBuf = params.get('spraybuf');
-          if (sprayBuf) {
-            extra += '&spraybuf=' + sprayBuf;
-          }
-          var target =
-            route.engine === 'combined'
-              ? 'afterglow/combined.html?run=1&v=' + Date.now() + extra
-              : route.path;
-          location.replace(target);
-          return;
-        }
-
-        if (route.engine === 'combined') {
-          add('Start Wobkot + Afterglow', 'afterglow/combined.html?run=1', '');
-          add('Choose payload', 'afterglow/combined.html?menu=1', 'secondary');
-          add('Afterglow instead', 'afterglow/index.html', 'small');
-          add('Self-test', 'primitive-test.html', 'small');
-          add('Diagnostics', 'diag.html', 'small');
-        } else if (route.engine === 'afterglow') {
-          add('Start Afterglow', route.path, '');
-          add('Self-test', 'primitive-test.html', 'small');
-          add('Diagnostics', 'diag.html', 'small');
+          ps = { console: Number.parseInt(params.get('console'), 10), key: params.get('fw') };
         } else {
-          add('Start Wobkot', route.path, '');
-          add('Self-test', 'primitive-test.html', 'small');
-          add('Diagnostics', 'diag.html', 'small');
+          var ua = navigator.userAgent;
+          var match = ua.match(/PlayStation\s+(\d+)/i);
+          var fwMatch = ua.match(/(?:Firmware|Version)\/(\d+\.\d+)/i);
+          if (match) ps = { console: Number.parseInt(match[1], 10), key: fwMatch ? fwMatch[1] : 'not reported' };
         }
 
-        function add(label, href, cls) {
-          var a = document.createElement('a');
-          a.className = 'btn ' + (cls || '');
-          a.href = href;
-          a.textContent = label;
-          actions.appendChild(a);
-          return a;
-        }
+        detected.textContent = ps ? 'PlayStation ' + ps.console : 'Console not detected';
+        firmware.textContent = ps ? 'firmware ' + ps.key : 'Desktop preview: add ?console=4&fw=14.02';
+        why.textContent = 'Select a menu item to preview the interface. This page does not launch exploits, HEN, or payloads.';
+        why.className = 'why';
+
+        [
+          ['GoldHEN', 'GoldHEN selected — preview only; nothing was launched.'],
+          ['NexHEN', 'NexHEN selected — preview only; nothing was launched.'],
+          ['Afterglow', 'Afterglow selected — preview only; nothing was launched.'],
+          ['Self-test', 'Self-test is not started from this safe interface preview.'],
+          ['Diagnostics', 'Diagnostics are not started from this safe interface preview.']
+        ].forEach(function (item) {
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'btn secondary';
+          button.textContent = item[0];
+          button.addEventListener('click', function () {
+            why.textContent = item[1];
+            Array.prototype.forEach.call(actions.querySelectorAll('button'), function (b) {
+              b.setAttribute('aria-pressed', b === button ? 'true' : 'false');
+            });
+          });
+          actions.appendChild(button);
+        });
       })();
     </script>
   </body>

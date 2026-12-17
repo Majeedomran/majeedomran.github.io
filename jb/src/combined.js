@@ -13,7 +13,7 @@
   const ATTEMPT_KEY = 'wobkot.fast.kernelAttempted';
   const ALREADY_KEY = 'wobkot.fast.alreadyJailbroken';
   const SPRAY_KEY = 'wobkot.fast.sprayDown';
-  const BUILD = '27';
+  const BUILD = '28';
 
   const state = {
     busy: false,
@@ -576,7 +576,7 @@
       // the browser's heap limit (avoiding the system-memory prompt). If the
       // browser reloads mid-spray (the memory error), this marker survives the
       // reload and the retry shrinks one MiB at a time. If the groom misses,
-      // userland.js retries once at the proven 4 MiB on its own.
+      // userland.js makes one retry at a smaller spray size.
       try {
         let downs = parseInt(sessionStorage.getItem(SPRAY_KEY) || '0', 10);
         if (!(downs >= 0)) downs = 0;

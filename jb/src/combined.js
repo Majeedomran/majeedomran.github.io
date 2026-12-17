@@ -714,7 +714,7 @@
       // return to the console home screen. A short delay lets the success
       // state and final log updates finish first.
       if (iface.payload) {
-        setStatus(`${label} started. Returning to PS4 home...`, 'done');
+        setStatus('Payload started. Returning to PS4 home...', 'done');
         setTimeout(() => {
           try {
             window.close();

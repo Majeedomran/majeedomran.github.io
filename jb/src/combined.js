@@ -709,6 +709,20 @@
       recordRun(true, '');
       setProgress(100, 'done');
       globalThis.afterglow_iface = iface;
+
+      // After a confirmed payload start, ask the PS4 browser to close and
+      // return to the console home screen. A short delay lets the success
+      // state and final log updates finish first.
+      if (iface.payload) {
+        setStatus(`${label} started. Returning to PS4 home...`, 'done');
+        setTimeout(() => {
+          try {
+            window.close();
+          } catch (err) {
+            // The browser may block scripted close; keep the success page visible.
+          }
+        }, 2500);
+      }
     } catch (err) {
       state.kernelTouched = state.kernelTouched || (state.ctx && state.ctx.kernel_touched);
       state.unsafe = state.unsafe || (state.ctx && state.ctx.unsafe === true);

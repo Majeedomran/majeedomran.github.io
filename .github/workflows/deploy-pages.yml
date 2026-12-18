@@ -259,7 +259,7 @@ jobs:
               }
 
               params.delete('run');"""
-                    js = replace_once(js, old_params, new_params, "payload URL mapping")
+          js = replace_once(js, old_params, new_params, "payload URL mapping")
           js = replace_once(
               js,
               "      if (payload_choice === 'goldhen') prefetch('goldhen.bin');\n      else if (payload_choice === 'hen') prefetch('hen.bin');",

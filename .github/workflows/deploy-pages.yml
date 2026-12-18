@@ -55,6 +55,9 @@ jobs:
           test -s "$HOST_ROOT/g2all/slopkit/patches/1402.bin"
           test -s "$HOST_ROOT/g2all/goldhen_2.4b18.14.bin"
 
+          test -s jb/afterglow/goldhen.bin
+          cp jb/afterglow/goldhen.bin /tmp/majeed-goldhen-b19.bin
+
           rm -rf _site/jb
           mkdir -p _site/jb
           cp -a "$HOST_ROOT"/. _site/jb/
@@ -110,8 +113,10 @@ jobs:
           """, encoding="utf-8")
           PY
 
+          cp /tmp/majeed-goldhen-b19.bin _site/jb/afterglow/goldhen-b19.bin
+
           # Add the official NexHEN bootstrap payload so the combined exploit can launch it automatically.
-          mkdir -p _site/jb/nexhen
+          mkdir -p _site/jb/nexhen/
           curl --fail --location --silent --show-error \
             https://github.com/ItsJokerZz/nexHEN/releases/download/v1.00/nexHEN-PS4.bin \
             --output _site/jb/nexhen/nexHEN-PS4.bin
@@ -187,7 +192,7 @@ jobs:
           new_summary = """  function updatePayloadSummary() {
               const choice = selectedChoice();
               const payload = selectedPayload();
-              const label = payload === 'nexhen' ? 'NexHEN' : 'GoldHEN';
+              const label = payload === 'nexhen' ? 'NexHEN' : payload === 'goldhen-b19' ? 'GoldHEN 2.4b19' : 'GoldHEN';
               setText('payload-name', choice === 'auto' ? 'Auto → ' + label : label);
             }"""
           js = replace_once(js, old_summary, new_summary, "payload summary")
@@ -199,29 +204,22 @@ jobs:
 
             function selectedPayload() {
               const choice = selectedChoice();
-              if (choice === 'goldhen' || choice === 'nexhen') return choice;
+              if (choice !== 'auto') return choice;
               try {
                 const saved = localStorage.getItem(PAYLOAD_KEY);
-                if (saved === 'goldhen' || saved === 'nexhen') return saved;
+                if (saved === 'goldhen' || saved === 'goldhen-b19' || saved === 'nexhen') return saved;
               } catch (err) {
                 // storage can be unavailable; use the safe default
               }
               return 'goldhen';
             }
 
-            function restorePayload() {
-              // Auto is the default; it resolves to the last explicitly chosen HEN.
-              updatePayloadSummary();
-            }
+            function restorePayload() { updatePayloadSummary(); }
 
             function rememberPayload() {
               const choice = selectedChoice();
-              if (choice === 'goldhen' || choice === 'nexhen') {
-                try {
-                  localStorage.setItem(PAYLOAD_KEY, choice);
-                } catch (err) {
-                  // ignore
-                }
+              if (choice !== 'auto') {
+                try { localStorage.setItem(PAYLOAD_KEY, choice); } catch (err) {}
               }
               updatePayloadSummary();
             }
@@ -236,17 +234,8 @@ jobs:
           old_params = """    if (payload === 'goldhen') {
                 params.set('payload', 'goldhen.bin');
                 params.set('mode', 'goldhen');
-              } else if (payload === 'hen') {
-                params.set('payload', 'hen.bin');
-                params.delete('mode');
-              } else {
-                params.set('payload', '');
-                params.delete('mode');
-              }
-
-              params.delete('run');"""
-          new_params = """    if (payload === 'goldhen') {
-                params.set('payload', 'goldhen.bin');
+              } else if (payload === 'goldhen-b19') {
+                params.set('payload', 'goldhen-b19.bin');
                 params.set('mode', 'goldhen');
               } else if (payload === 'nexhen') {
                 params.set('payload', '../nexhen/nexHEN-PS4.bin');
@@ -322,7 +311,8 @@ jobs:
               re.S)
           new_radios = (
               '              <label><input type="radio" name="payload" value="auto" checked /><span>Auto (last HEN)</span></label>\n'
-              '              <label><input type="radio" name="payload" value="goldhen" /><span>GoldHEN</span></label>\n'
+              '              <label><input type="radio" name="payload" value="goldhen" /><span>GoldHEN (old)</span></label>\n'
+              '              <label><input type="radio" name="payload" value="goldhen-b19" /><span>GoldHEN 2.4b19 (new)</span></label>\n'
               '              <label><input type="radio" name="payload" value="nexhen" /><span>NexHEN</span></label>'
           )
           html, radio_count = radio_pattern.subn(new_radios, html, count=1)
@@ -372,8 +362,10 @@ jobs:
 
           # Fail the build if any of the requested controls or mappings disappear.
           assert 'value="auto" checked' in html
+          assert 'value="goldhen-b19"' in html
           assert 'value="nexhen"' in html
           assert "params.get('run') === '1'" in js
+          assert "params.set('payload', 'goldhen-b19.bin')" in js
           assert "params.set('payload', '../nexhen/nexHEN-PS4.bin')" in js
           assert "params.set('mode', 'nexhen')" in js
           assert "selectedPayload() === 'nexhen'" in js
@@ -444,6 +436,7 @@ jobs:
           test -s _site/jb/afterglow/combined.html
           test -s _site/jb/afterglow/patchset-1402.bin
           test -s _site/jb/afterglow/goldhen.bin
+          test -s _site/jb/afterglow/goldhen-b19.bin
           test -s _site/jb/legacy/g2all/index.html
           test -s _site/jb/llama.html
           test -s _site/jb/nexhen/nexHEN-PS4.bin
@@ -466,7 +459,9 @@ jobs:
           node --check --input-type=module < _site/jb/src/afterglow_fast.js
           node --check --input-type=module < _site/jb/src/afterglow_bridge.js
           grep -q 'value="auto" checked' _site/jb/afterglow/combined.html
+          grep -q 'value="goldhen-b19"' _site/jb/afterglow/combined.html
           grep -q 'value="nexhen"' _site/jb/afterglow/combined.html
+          grep -q 'goldhen-b19.bin' _site/jb/src/combined.js
           grep -q "params.get('run') === '1'" _site/jb/src/combined.js
           grep -q 'NexHEN bootstrap' _site/jb/src/combined.js
           grep -q 'nexHEN-PS4.bin' _site/jb/src/combined.js

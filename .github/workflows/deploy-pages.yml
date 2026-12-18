@@ -57,7 +57,7 @@ jobs:
 
           test -s jb/afterglow/goldhen.bin
           cp jb/afterglow/goldhen.bin /tmp/majeed-goldhen-b19.bin
-          echo "c5480587d99efc2e3cc132352d9b7cf0  /tmp/majeed-goldhen-b19.bin" | sha256sum --check -
+          echo "c5480587d99efc2e3cc132352d9b7cf0  /tmp/majeed-goldhen-b19.bin" | md5sum --check -
 
           rm -rf _site/jb
           mkdir -p _site/jb

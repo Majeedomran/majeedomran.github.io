@@ -115,6 +115,9 @@ jobs:
 
           cp /tmp/majeed-goldhen-b19.bin _site/jb/afterglow/goldhen-b19.bin
 
+          # Publish the separately selected GoldHEN 2.4b19 binary.
+          cp /tmp/majeed-goldhen-b19.bin _site/jb/afterglow/goldhen-b19.bin
+
           # Add the official NexHEN bootstrap payload so the combined exploit can launch it automatically.
           mkdir -p _site/jb/nexhen/
           curl --fail --location --silent --show-error \
@@ -234,6 +237,18 @@ jobs:
           old_params = """    if (payload === 'goldhen') {
                 params.set('payload', 'goldhen.bin');
                 params.set('mode', 'goldhen');
+              } else if (payload === 'hen') {
+                params.set('payload', 'hen.bin');
+                params.delete('mode');
+              } else {
+                params.set('payload', '');
+                params.delete('mode');
+              }
+
+              params.delete('run');"""
+          new_params = """    if (payload === 'goldhen') {
+                params.set('payload', 'goldhen.bin');
+                params.set('mode', 'goldhen');
               } else if (payload === 'goldhen-b19') {
                 params.set('payload', 'goldhen-b19.bin');
                 params.set('mode', 'goldhen');
@@ -246,7 +261,7 @@ jobs:
               }
 
               params.delete('run');"""
-          js = replace_once(js, old_params, new_params, "payload URL mapping")
+                    js = replace_once(js, old_params, new_params, "payload URL mapping")
           js = replace_once(
               js,
               "      if (payload_choice === 'goldhen') prefetch('goldhen.bin');\n      else if (payload_choice === 'hen') prefetch('hen.bin');",

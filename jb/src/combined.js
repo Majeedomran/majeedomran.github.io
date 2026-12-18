@@ -12,8 +12,9 @@
   const HISTORY_KEY = 'wobkot.fast.history';
   const ATTEMPT_KEY = 'wobkot.fast.kernelAttempted';
   const ALREADY_KEY = 'wobkot.fast.alreadyJailbroken';
+  const NEXHEN_URL = 'https://github.com/ItsJokerZz/nexHEN/releases/download/v1.10/nexHEN-PS4.bin';
   const SPRAY_KEY = 'wobkot.fast.sprayDown';
-  const BUILD = '28';
+  const BUILD = '29';
 
   const state = {
     busy: false,
@@ -104,7 +105,12 @@
 
   function updatePayloadSummary() {
     const payload = selectedPayload();
-    const label = payload === 'goldhen' ? 'GoldHEN' : payload === 'hen' ? 'ps4-hen' : 'none';
+    const labels = {
+      nexhen: 'NexHEN 1.10',
+      'goldhen-old': 'GoldHEN 2.4b18.14',
+      'goldhen-b19': 'GoldHEN 2.4b19',
+    };
+    const label = labels[payload] || 'GoldHEN 2.4b19';
     setText('payload-name', label);
     setText('payload-meta', 'payload: ' + label);
   }
@@ -266,18 +272,27 @@
 
   function selectedPayload() {
     const radio = document.querySelector('input[name="payload"]:checked');
-    return radio ? radio.value : 'goldhen';
+    return radio ? radio.value : 'goldhen-b19';
   }
 
   function restorePayload() {
-    try {
-      const saved = localStorage.getItem(PAYLOAD_KEY);
-      if (saved) {
-        const radio = document.querySelector(`input[name="payload"][value="${saved}"]`);
-        if (radio) radio.checked = true;
+    const requested = query().get('choice');
+    if (requested) {
+      const radio = document.querySelector(`input[name="payload"][value="${requested}"]`);
+      if (radio) {
+        radio.checked = true;
+        rememberPayload();
       }
-    } catch (err) {
-      // storage can be unavailable; GoldHEN stays selected
+    } else {
+      try {
+        const saved = localStorage.getItem(PAYLOAD_KEY);
+        if (saved) {
+          const radio = document.querySelector(`input[name="payload"][value="${saved}"]`);
+          if (radio) radio.checked = true;
+        }
+      } catch (err) {
+        // storage can be unavailable; GoldHEN B19 stays selected
+      }
     }
     updatePayloadSummary();
   }
@@ -439,11 +454,14 @@
     const params = query();
     const payload = selectedPayload();
 
-    if (payload === 'goldhen') {
+    if (payload === 'goldhen-old') {
+      params.set('payload', 'goldhen-b18.14.bin');
+      params.set('mode', 'goldhen');
+    } else if (payload === 'goldhen-b19') {
       params.set('payload', 'goldhen.bin');
       params.set('mode', 'goldhen');
-    } else if (payload === 'hen') {
-      params.set('payload', 'hen.bin');
+    } else if (payload === 'nexhen') {
+      params.set('payload', NEXHEN_URL);
       params.delete('mode');
     } else {
       params.set('payload', '');
@@ -629,8 +647,9 @@
       setStatus('Running kernel exploit...', 'running');
 
       const payload_choice = selectedPayload();
-      if (payload_choice === 'goldhen') prefetch('goldhen.bin');
-      else if (payload_choice === 'hen') prefetch('hen.bin');
+      if (payload_choice === 'goldhen-old') prefetch('goldhen-b18.14.bin');
+      else if (payload_choice === 'goldhen-b19') prefetch('goldhen.bin');
+      else if (payload_choice === 'nexhen') prefetch(NEXHEN_URL);
       prefetch('patchset-' + version.key.replace('.', '') + '.bin');
 
       await loadScript('../src/afterglow_bridge.js', 'module');
@@ -692,7 +711,8 @@
       setStep('kernel', 'done');
 
       if (iface.payload) {
-        const label = selectedPayload() === 'hen' ? 'ps4-hen' : 'GoldHEN';
+        const labels = { nexhen: 'NexHEN 1.10', 'goldhen-old': 'GoldHEN 2.4b18.14', 'goldhen-b19': 'GoldHEN 2.4b19' };
+        const label = labels[selectedPayload()] || 'Selected HEN';
         setStep('payload', 'done');
         setStatus(`${label} started.`, 'done');
       } else {

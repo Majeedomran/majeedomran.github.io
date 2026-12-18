@@ -173,6 +173,35 @@
       a.btn:hover {
         border-color: var(--muted);
       }
+      button.btn {
+        border: 1px solid var(--text);
+        background: var(--text);
+        color: var(--bg);
+        padding: 10px 16px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .hen-options {
+        display: grid;
+        gap: 10px;
+        margin: 16px 0;
+      }
+      .hen-option {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid var(--border);
+        padding: 12px;
+        cursor: pointer;
+      }
+      .hen-option:has(input:checked) {
+        border-color: var(--text);
+      }
+      .hen-option input {
+        accent-color: var(--text);
+      }
       table {
         width: 100%;
         border-collapse: collapse;
@@ -257,36 +286,17 @@
         <div class="actions" id="actions"></div>
       </section>
 
-      <section class="panel">
-        <h2>nexhen 1.10 - ps4 files</h2>
-        <p class="plain">
-          official release binaries from ItsJokerZz. these are real downloadable
-          files, not placeholder labels. the bin is for the ps4 payload loader;
-          the elf is for an elf loader.
-        </p>
-        <div class="actions">
-          <a class="btn" href="https://github.com/ItsJokerZz/nexHEN/releases/download/v1.10/nexHEN-PS4.bin">Download PS4 BIN (1.65 MB)</a>
-          <a class="btn secondary" href="https://github.com/ItsJokerZz/nexHEN/releases/download/v1.10/nexHEN-PS4.elf">Download PS4 ELF (1.73 MB)</a>
-        </div>
-        <div class="hint">
-          SHA-256 BIN: <code>0fc404c5ab432fc5260c738617875e86af4d4d92f60071185484504fe0eee9aa</code>
-        </div>
-        <div class="hint">
-          SHA-256 ELF: <code>5c370dabb283c6a37dcb83bb6237fb9e89cad76b7d1cb911e0f21b14e7e4e920</code>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2>goldhen v2.4b19 - ps4 payload</h2>
-        <p class="plain">
-          GoldHEN payload file hosted with this jailbreak page. Use the PS4 BIN
-          with a compatible payload loader. Check the official release notes for
-          firmware compatibility before running it.
-        </p>
-        <div class="actions">
-          <a class="btn" href="afterglow/goldhen.bin" download>Download GoldHEN BIN (B19)</a>
-          <a class="btn secondary" href="https://ko-fi.com/s/cce8393d72" target="_blank" rel="noopener noreferrer">Official GoldHEN B19 release</a>
-        </div>
+      <section class="panel" id="payload-selector" style="display: none">
+        <h2>choose jailbreak payload</h2>
+        <p class="plain">Select which HEN to start with the jailbreak. Your choice is saved for the next visit.</p>
+        <form id="payload-form">
+          <div class="hen-options">
+            <label class="hen-option"><input type="radio" name="hen" value="nexhen" checked /> <span>NexHEN 1.10</span></label>
+            <label class="hen-option"><input type="radio" name="hen" value="goldhen-old" /> <span>GoldHEN 2.4b18.14 (old)</span></label>
+            <label class="hen-option"><input type="radio" name="hen" value="goldhen-b19" /> <span>GoldHEN 2.4b19 (new)</span></label>
+          </div>
+          <button class="btn" type="submit">Start jailbreak</button>
+        </form>
       </section>
 
       <section class="panel">
@@ -357,6 +367,8 @@
         var firmware = document.getElementById('firmware');
         var why = document.getElementById('why');
         var actions = document.getElementById('actions');
+        var selector = document.getElementById('payload-selector');
+        var payloadForm = document.getElementById('payload-form');
 
         if (typeof parsePlayStationUA !== 'function' || typeof routeFor !== 'function') {
           detected.textContent = 'strategy.js failed to load';
@@ -405,9 +417,14 @@
         // Keep the root page as the selector. The selected engine opens only
         // after the user explicitly chooses one of the buttons below.
         if (route.engine === 'combined') {
-          add('Start Wobkot + Afterglow', 'afterglow/combined.html?run=1', '');
-          add('Choose payload', 'afterglow/combined.html?menu=1', 'secondary');
-          add('Afterglow instead', 'afterglow/index.html', 'small');
+          selector.style.display = 'block';
+          payloadForm.addEventListener('submit', function (event) {
+            event.preventDefault();
+            var selected = payloadForm.querySelector('input[name="hen"]:checked');
+            if (!selected) return;
+            try { localStorage.setItem('wobkot.fast.payload', selected.value); } catch (e) {}
+            location.href = 'afterglow/combined.html?run=1&choice=' + encodeURIComponent(selected.value);
+          });
           add('Self-test', 'primitive-test.html', 'small');
           add('Diagnostics', 'diag.html', 'small');
         } else if (route.engine === 'afterglow') {

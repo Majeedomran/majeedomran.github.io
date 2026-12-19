@@ -115,6 +115,10 @@ jobs:
           PY
 
           cp /tmp/majeed-goldhen-b19.bin _site/jb/afterglow/goldhen-b19.bin
+          test "$(stat -c %s _site/jb/afterglow/goldhen-b18.14.bin)" = "298776"
+          echo "c5480587d99efc2e3cc132352d9b7cf052dd3068280f1686e7fbb37d57e9ba8b  _site/jb/afterglow/goldhen-b18.14.bin" | sha256sum --check -
+          test "$(stat -c %s _site/jb/afterglow/goldhen-b19.bin)" = "324984"
+          echo "7d5985ae6ffd22d66f2a25dd56d0ce3212f87fdd4e67bd7d309401bba2991870  _site/jb/afterglow/goldhen-b19.bin" | sha256sum --check -
 
           # Add the official NexHEN bootstrap payload so the combined exploit can launch it automatically.
           mkdir -p _site/jb/nexhen/

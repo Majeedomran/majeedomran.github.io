@@ -55,6 +55,8 @@ FILES = [
     "patchset-1402.bin",
     "hen.bin",
     "goldhen.bin",
+    "goldhen-b18.14.bin",
+    "goldhen-b19.bin",
 ]
 
 
@@ -95,6 +97,8 @@ def combined_files() -> list[tuple[str, Path]]:
         ("ps4_offsets.js", AFTERGLOW / "ps4_offsets.js"),
         ("int64.js", AFTERGLOW / "int64.js"),
         ("goldhen.bin", AFTERGLOW / "goldhen.bin"),
+        ("goldhen-b18.14.bin", AFTERGLOW / "goldhen-b18.14.bin"),
+        ("goldhen-b19.bin", AFTERGLOW / "goldhen-b19.bin"),
         ("hen.bin", AFTERGLOW / "hen.bin"),
     ]
     for name in FILES:

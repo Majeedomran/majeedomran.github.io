@@ -2,16 +2,14 @@ name: Deploy M4 HUB
 
 on:
   push:
-    branches: [main]
+    branches: [main, fix/jb-build-repair-recovered]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: github-pages
+  group: github-pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -62,6 +60,8 @@ jobs:
           rm -rf _site/jb
           mkdir -p _site/jb
           cp -a "$HOST_ROOT"/. _site/jb/
+          mkdir -p _site/jb/afterglow
+          cp "$HOST_ROOT/g2all/goldhen_2.4b18.14.bin" _site/jb/afterglow/goldhen-b18.14.bin
           mkdir -p _site/jb/pwn
           rsync -a --exclude='.git' --exclude='.github' _pwn/ _site/jb/pwn/
 
@@ -115,6 +115,10 @@ jobs:
           PY
 
           cp /tmp/majeed-goldhen-b19.bin _site/jb/afterglow/goldhen-b19.bin
+          test "$(stat -c %s _site/jb/afterglow/goldhen-b18.14.bin)" = "298776"
+          echo "c5480587d99efc2e3cc132352d9b7cf052dd3068280f1686e7fbb37d57e9ba8b  _site/jb/afterglow/goldhen-b18.14.bin" | sha256sum --check -
+          test "$(stat -c %s _site/jb/afterglow/goldhen-b19.bin)" = "324984"
+          echo "7d5985ae6ffd22d66f2a25dd56d0ce3212f87fdd4e67bd7d309401bba2991870  _site/jb/afterglow/goldhen-b19.bin" | sha256sum --check -
 
           # Add the official NexHEN bootstrap payload so the combined exploit can launch it automatically.
           mkdir -p _site/jb/nexhen/
@@ -449,11 +453,16 @@ jobs:
           test -s _site/jb/afterglow/combined.html
           test -s _site/jb/afterglow/patchset-1402.bin
           test -s _site/jb/afterglow/goldhen.bin
+          test -s _site/jb/afterglow/goldhen-b18.14.bin
           test -s _site/jb/afterglow/goldhen-b19.bin
           test -s _site/jb/legacy/g2all/index.html
           test -s _site/jb/llama.html
           test -s _site/jb/nexhen/nexHEN-PS4.bin
           test -s _site/jb/nexhen/nexHEN-PS4.elf
+          mkdir -p _site/jb/tools
+          cp jb/tools/manifest.py _site/jb/tools/manifest.py
+          python3 _site/jb/tools/manifest.py --write
+          python3 _site/jb/tools/manifest.py --check
           grep -q 'PS4 Llama AI' _site/jb/index.html
           grep -q '20261209-2' _site/jb/index.html
           python3 - <<'PY'
@@ -483,7 +492,8 @@ jobs:
           grep -q 'afterglow_fast.js?v=20261209-2' _site/jb/src/afterglow_bridge.js
           grep -q 'NexHEN guide' _site/jb/afterglow/combined.html
           ! grep -q 'state.armed = !manual' _site/jb/src/combined.js
-          grep -q 'MAJEED_BUILD=20261209-2' _site/jb/afterglow/cache.appcache
+          grep -q 'goldhen-b18.14.bin #' _site/jb/afterglow/combined.appcache
+          grep -q 'goldhen-b19.bin #' _site/jb/afterglow/combined.appcache
           echo "Verified updated exploit at /jb/ and optional PS4 Llama page."
 
       - name: Configure GitHub Pages
@@ -495,6 +505,11 @@ jobs:
           path: _site
 
   deploy:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

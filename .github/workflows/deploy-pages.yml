@@ -2,16 +2,14 @@ name: Deploy M4 HUB
 
 on:
   push:
-    branches: [main]
+    branches: [main, fix/jb-build-repair-recovered]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: github-pages
+  group: github-pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -62,6 +60,8 @@ jobs:
           rm -rf _site/jb
           mkdir -p _site/jb
           cp -a "$HOST_ROOT"/. _site/jb/
+          mkdir -p _site/jb/afterglow
+          cp "$HOST_ROOT/g2all/goldhen_2.4b18.14.bin" _site/jb/afterglow/goldhen-b18.14.bin
           mkdir -p _site/jb/pwn
           rsync -a --exclude='.git' --exclude='.github' _pwn/ _site/jb/pwn/
 
@@ -449,11 +449,16 @@ jobs:
           test -s _site/jb/afterglow/combined.html
           test -s _site/jb/afterglow/patchset-1402.bin
           test -s _site/jb/afterglow/goldhen.bin
+          test -s _site/jb/afterglow/goldhen-b18.14.bin
           test -s _site/jb/afterglow/goldhen-b19.bin
           test -s _site/jb/legacy/g2all/index.html
           test -s _site/jb/llama.html
           test -s _site/jb/nexhen/nexHEN-PS4.bin
           test -s _site/jb/nexhen/nexHEN-PS4.elf
+          mkdir -p _site/jb/tools
+          cp jb/tools/manifest.py _site/jb/tools/manifest.py
+          python3 _site/jb/tools/manifest.py --write
+          python3 _site/jb/tools/manifest.py --check
           grep -q 'PS4 Llama AI' _site/jb/index.html
           grep -q '20261209-2' _site/jb/index.html
           python3 - <<'PY'
@@ -495,6 +500,11 @@ jobs:
           path: _site
 
   deploy:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

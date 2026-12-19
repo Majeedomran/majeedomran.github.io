@@ -492,7 +492,8 @@ jobs:
           grep -q 'afterglow_fast.js?v=20261209-2' _site/jb/src/afterglow_bridge.js
           grep -q 'NexHEN guide' _site/jb/afterglow/combined.html
           ! grep -q 'state.armed = !manual' _site/jb/src/combined.js
-          grep -q 'MAJEED_BUILD=20261209-2' _site/jb/afterglow/cache.appcache
+          grep -q 'goldhen-b18.14.bin #' _site/jb/afterglow/combined.appcache
+          grep -q 'goldhen-b19.bin #' _site/jb/afterglow/combined.appcache
           echo "Verified updated exploit at /jb/ and optional PS4 Llama page."
 
       - name: Configure GitHub Pages

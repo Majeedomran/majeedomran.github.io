@@ -178,6 +178,7 @@ jobs:
           js_path = root / "src/combined.js"
           html_path = root / "afterglow/combined.html"
           fast_path = root / "src/afterglow_fast.js"
+          userland_path = root / "src/userland.js"
           bridge_path = root / "src/afterglow_bridge.js"
           index_path = root / "index.html"
 
@@ -188,7 +189,7 @@ jobs:
 
           js = js_path.read_text(encoding="utf-8")
           js = replace_once(js, "  const BUILD = '26';",
-                            "  const BUILD = '20261209-2';", "combined build id")
+                            "  const BUILD = '20261220-1';\n  const SPRAY_KEY = 'wobkot.fast.sprayDown';", "combined build id")
 
           old_summary = """  function updatePayloadSummary() {
               const payload = selectedPayload();
@@ -275,6 +276,39 @@ jobs:
               "        const label = selectedPayload() === 'nexhen' ? 'NexHEN bootstrap' : 'GoldHEN';",
               "payload success label")
 
+          # Keep the proven 4 MiB spray on the first attempt. If WebKit reloads
+          # after its system-memory warning, reduce the next attempt to 3, 2,
+          # then 1 MiB. The marker is cleared only when JavaScript reaches finally.
+          js = replace_once(
+              js,
+              "      await loadScript('../src/userland.js');",
+              """      let sprayDown = 0;
+              try {
+                sprayDown = parseInt(sessionStorage.getItem(SPRAY_KEY) || '0', 10);
+              } catch (err) {}
+              if (!Number.isFinite(sprayDown) || sprayDown < 0) sprayDown = 0;
+              const sprayMb = Math.max(1, 4 - sprayDown);
+              globalThis.WOBKOT_SPRAY_LEN = sprayMb * 1024 * 1024;
+              try { sessionStorage.setItem(SPRAY_KEY, String(sprayDown + 1)); } catch (err) {}
+              logger.debug(`[spray] buffers ${sprayMb} MiB (retry ${sprayDown})`);
+              await loadScript('../src/userland.js');""",
+              "memory-aware spray selection")
+
+          userland = userland_path.read_text(encoding="utf-8")
+          old_buffer = "new ArrayBuffer(0x400000)"
+          if userland.count(old_buffer) != 2:
+              raise SystemExit("Expected exactly two 4 MiB WebKit spray buffers")
+          userland = userland.replace(
+              old_buffer,
+              "new ArrayBuffer(globalThis.WOBKOT_SPRAY_LEN || 0x400000)")
+          userland_path.write_text(userland, encoding="utf-8")
+
+          js = replace_once(
+              js,
+              "    } finally {\n      state.busy = false;\n      const start = el('start');",
+              "    } finally {\n      state.busy = false;\n      try { sessionStorage.removeItem(SPRAY_KEY); } catch (err) {}\n      const start = el('start');",
+              "clear spray retry marker after completed run")
+
           old_armed = """    const manual =
                 params.get('menu') === '1' ||
                 params.get('run') === '0' ||
@@ -316,7 +350,7 @@ jobs:
           bridge = replace_once(
               bridge,
               "import * as Afterglow from './afterglow_fast.js';",
-              "import * as Afterglow from './afterglow_fast.js?v=20261209-2';",
+              "import * as Afterglow from './afterglow_fast.js?v=20261220-1';",
               "Afterglow module cache version")
           bridge_path.write_text(bridge, encoding="utf-8")
 
@@ -350,7 +384,7 @@ jobs:
               html, count=1)
           if description_count != 1:
               raise SystemExit("Could not patch combined page description")
-          html = replace_once(html, "src=\"../src/combined.js?v=26\"", "src=\"../src/combined.js?v=20261209-2\"", "combined script cache version")
+          html = replace_once(html, "src=\"../src/combined.js?v=26\"", "src=\"../src/combined.js?v=20261220-1\"", "combined script cache version")
           html = replace_once(html, '<a href="#" id="change-payload">change</a>',
                               '<a href="#" id="change-payload">change</a> &nbsp; <a href="../nexhen.html">NexHEN guide</a>',
                               "NexHEN guide link")
@@ -390,7 +424,12 @@ jobs:
           assert "NexHEN guide" in html
           assert 'mode === "nexhen"' in fast
           assert "allowNonJmp" in fast
-          assert "./afterglow_fast.js?v=20261209-2" in bridge
+          assert "./afterglow_fast.js?v=20261220-1" in bridge
+          assert "const SPRAY_KEY = 'wobkot.fast.sprayDown'" in js
+          assert "globalThis.WOBKOT_SPRAY_LEN = sprayMb * 1024 * 1024" in js
+          assert "sessionStorage.removeItem(SPRAY_KEY)" in js
+          assert "globalThis.WOBKOT_SPRAY_LEN || 0x400000" in userland
+          assert userland.count("globalThis.WOBKOT_SPRAY_LEN || 0x400000") == 2
           assert "manual send" not in html
           assert "combined.html?menu=1&v=" in index
           assert nexhen_source.is_file()
@@ -489,7 +528,10 @@ jobs:
           grep -q 'nexHEN-PS4.bin' _site/jb/src/combined.js
           grep -q 'mode === "nexhen"' _site/jb/src/afterglow_fast.js
           grep -q 'allowNonJmp' _site/jb/src/afterglow_fast.js
-          grep -q 'afterglow_fast.js?v=20261209-2' _site/jb/src/afterglow_bridge.js
+          grep -q 'afterglow_fast.js?v=20261220-1' _site/jb/src/afterglow_bridge.js
+          grep -q 'SPRAY_KEY' _site/jb/src/combined.js
+          grep -q 'WOBKOT_SPRAY_LEN' _site/jb/src/combined.js
+          test "$(grep -c 'WOBKOT_SPRAY_LEN || 0x400000' _site/jb/src/userland.js)" = "2"
           grep -q 'NexHEN guide' _site/jb/afterglow/combined.html
           ! grep -q 'state.armed = !manual' _site/jb/src/combined.js
           grep -q 'goldhen-b18.14.bin #' _site/jb/afterglow/combined.appcache

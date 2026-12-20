@@ -2,7 +2,7 @@ name: Deploy M4 HUB
 
 on:
   push:
-    branches: [main, fix/jb-build-repair-recovered]
+    branches: [main, fix/jb-build-repair-recovered, fix/ps4-memory-spray-2026-12-20]
   workflow_dispatch:
 
 permissions:

@@ -1639,6 +1639,22 @@
       "description_en": "Metadata imported from Ta3reb's directory. Check the source page for installation details and compatibility before use."
     },
     {
+      "name": "Dying Light Definitive Edition",
+      "name_en": "Dying Light Definitive Edition",
+      "platform": "PS4",
+      "category": "Community",
+      "localizationType": "community",
+      "translationType": "القوائم والحوارات",
+      "translationType_en": "Menus and dialogue",
+      "cusaId": "",
+      "gameVersion": "1.47",
+      "status": "listed",
+      "sourceUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-dying-light-definitive-edition",
+      "sourceName": "Ta3reb",
+      "description": "بيانات التعريب مأخوذة من فهرس Ta3reb. راجع صفحة المصدر للتفاصيل وطريقة التثبيت والتوافق قبل الاستخدام.",
+      "description_en": "Metadata imported from Ta3reb's directory. Check the source page for installation details and compatibility before use."
+    },
+    {
       "name": "Elden Ring Shadow of The Erdtree",
       "name_en": "Elden Ring Shadow of The Erdtree",
       "platform": "PS4",
@@ -1682,6 +1698,22 @@
       "gameVersion": "1.03",
       "status": "listed",
       "sourceUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-far-cry-primal",
+      "sourceName": "Ta3reb",
+      "description": "بيانات التعريب مأخوذة من فهرس Ta3reb. راجع صفحة المصدر للتفاصيل وطريقة التثبيت والتوافق قبل الاستخدام.",
+      "description_en": "Metadata imported from Ta3reb's directory. Check the source page for installation details and compatibility before use."
+    },
+    {
+      "name": "Final Fantasy VII Remake",
+      "name_en": "Final Fantasy VII Remake",
+      "platform": "PS4",
+      "category": "Community",
+      "localizationType": "community",
+      "translationType": "القوائم والحوارات",
+      "translationType_en": "Menus and dialogue",
+      "cusaId": "CUSA07187",
+      "gameVersion": "1.03",
+      "status": "listed",
+      "sourceUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-final-fantasy-vii-remake",
       "sourceName": "Ta3reb",
       "description": "بيانات التعريب مأخوذة من فهرس Ta3reb. راجع صفحة المصدر للتفاصيل وطريقة التثبيت والتوافق قبل الاستخدام.",
       "description_en": "Metadata imported from Ta3reb's directory. Check the source page for installation details and compatibility before use."
@@ -2374,6 +2406,22 @@
       "gameVersion": "1.01",
       "status": "listed",
       "sourceUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-undertale",
+      "sourceName": "Ta3reb",
+      "description": "بيانات التعريب مأخوذة من فهرس Ta3reb. راجع صفحة المصدر للتفاصيل وطريقة التثبيت والتوافق قبل الاستخدام.",
+      "description_en": "Metadata imported from Ta3reb's directory. Check the source page for installation details and compatibility before use."
+    },
+    {
+      "name": "Until Dawn",
+      "name_en": "Until Dawn",
+      "platform": "PS4",
+      "category": "Community",
+      "localizationType": "community",
+      "translationType": "القوائم والحوارات",
+      "translationType_en": "Menus and dialogue",
+      "cusaId": "CUSA02636",
+      "gameVersion": "1.03",
+      "status": "listed",
+      "sourceUrl": "https://ta3reb.com/game/%D8%AA%D8%B9%D8%B1%D9%8A%D8%A8-%D9%84%D8%B9%D8%A8%D8%A9-until-dawn",
       "sourceName": "Ta3reb",
       "description": "بيانات التعريب مأخوذة من فهرس Ta3reb. راجع صفحة المصدر للتفاصيل وطريقة التثبيت والتوافق قبل الاستخدام.",
       "description_en": "Metadata imported from Ta3reb's directory. Check the source page for installation details and compatibility before use."

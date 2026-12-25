@@ -1,0 +1,40 @@
+name: Import WebKitty into JBN
+
+on:
+  push:
+    branches:
+      - feature/jbn-standalone-host
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    if: contains(github.event.head_commit.message, 'Run JBN import')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout JBN branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/jbn-standalone-host
+
+      - name: Download the exact WebKitty source snapshot
+        run: |
+          git init /tmp/WebKitty
+          git -C /tmp/WebKitty remote add origin https://github.com/ArabPixel/WebKitty.git
+          git -C /tmp/WebKitty fetch --depth 1 origin f56338176389a51b748a31c6e16c7588c55cab86
+          git -C /tmp/WebKitty checkout --detach FETCH_HEAD
+
+      - name: Copy every source file into JBN
+        run: |
+          mkdir -p jbn
+          rsync -a --delete --exclude='.git' /tmp/WebKitty/ jbn/
+          git add -A jbn
+          if git diff --cached --quiet; then
+            echo "JBN already matches the pinned WebKitty source."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Import complete WebKitty source into JBN"
+          git push origin HEAD:feature/jbn-standalone-host

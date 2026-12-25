@@ -1,4 +1,4 @@
-name: Import WebKitty into JBN Run JBN import
+name: Import WebKitty into JBN
 
 on:
   push:

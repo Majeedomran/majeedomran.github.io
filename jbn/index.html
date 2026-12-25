@@ -17,15 +17,15 @@
     <meta property="og:title" content="WebKitty">
     <meta property="og:description"
         content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.05.">
-    <meta property="og:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
-    <meta property="og:url" content="http://webkitty.arabpixel.net">
+    <meta property="og:image" content="https://majeedomran.github.io/jbn/includes/assets/icons/webkitty.svg">
+    <meta property="og:url" content="https://majeedomran.github.io/jbn/">
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="WebKitty">
     <meta name="twitter:description"
         content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.00 - 14.05.">
-    <meta name="twitter:image" content="http://webkitty.arabpixel.net/includes/assets/icons/webkitty.svg">
+    <meta name="twitter:image" content="https://majeedomran.github.io/jbn/includes/assets/icons/webkitty.svg">
     <link rel="icon" href="./includes/assets/icons/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" id="main-stylesheet" href="">
     <link rel="stylesheet" id="color-stylesheet" href="">
@@ -45,19 +45,10 @@
         else
             document.dir = "ltr";
 
-        // redirect to http request
-        var goToHttps = localStorage.getItem("dontHTTPS") != "1";
-        var isThisPS4 = navigator.userAgent.indexOf("PlayStation 4") !== -1;
-        var isLocalServer = /^(127\.|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.)/.test(window.location.hostname);
-        var isCurrentHTTPS = window.location.protocol === 'https:';
-        if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS) {
-            if (confirm("You are currently using HTTPS, which prevents loading payloads through a local bin/elf loader servers, switch to http instead? (recommended)")) {
-                window.abortLoading = true;
-                window.location.href = "http://webkitty.arabpixel.net";
-            } else {
-                localStorage.setItem("dontHTTPS", "1");
-            }
-        }
+        // JBN is hosted on GitHub Pages over HTTPS.
+        // Keep PS4 users on this standalone /jbn/ installation instead of
+        // redirecting them to the upstream WebKitty host.
+        // HTTP-based local payload loaders may require a separately hosted HTTP instance.
     </script>
 </head>
 

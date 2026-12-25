@@ -4,14 +4,13 @@ on:
   push:
     branches:
       - feature/jbn-standalone-host
-    paths:
-      - .github/workflows/import-webkitty-jbn.yml
 
 permissions:
   contents: write
 
 jobs:
   import:
+    if: contains(github.event.head_commit.message, 'Run JBN import')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout JBN branch

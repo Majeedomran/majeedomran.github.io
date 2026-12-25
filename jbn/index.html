@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d16">
+<meta name="description" content="JBN — مركز مستقل لأدوات PS4 Jailbreak والـPayloads ومعلومات التوافق الموثقة.">
+<title>JBN — PS4 Jailbreak Network</title>
+<style>
+:root{color-scheme:dark;--bg:#090d16;--panel:#111a2a;--line:#26354b;--text:#edf4ff;--muted:#9aabc2;--blue:#75b8ff;--green:#78e0ae;--amber:#f2cf7a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#18365a 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.wrap{width:min(1060px,calc(100% - 28px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}.brand{font-size:22px;font-weight:900;letter-spacing:2px}.brand span{color:var(--blue)}.tag{color:var(--muted);font-size:12px}
+.hero{padding:44px 0 28px}.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:2px}.hero h1{font-size:clamp(30px,6vw,54px);line-height:1.15;margin:10px 0}.hero p{color:var(--muted);max-width:680px;margin:12px 0 22px}
+.panel{background:linear-gradient(145deg,#142238,#101827);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0}.panel h2{margin:0 0 10px;font-size:20px}.selectrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}select,button{font:inherit;border-radius:10px;padding:11px 14px;border:1px solid #3a5271;background:#0b1422;color:var(--text)}button{cursor:pointer;background:#183c63;border-color:#3974ad}.status{margin-top:14px;padding:14px;border-radius:12px;background:#0b1422;border:1px solid var(--line)}.status strong{color:var(--green)}.muted{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:16px 0}.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;transition:border-color .15s,transform .15s}.card:hover{border-color:#5a91c8;transform:translateY(-2px)}.card .k{font-size:11px;color:var(--blue);font-weight:800;letter-spacing:1px}.card h3{margin:7px 0;font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px}.arrow{display:inline-block;margin-top:12px;color:var(--blue);font-size:13px}
+.warn{border-color:#66542b;background:#211c12}.warn h2{color:var(--amber)}.foot{padding:28px 0 42px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);margin-top:30px}
+@media(max-width:600px){.top{align-items:flex-start;gap:8px;flex-direction:column}.hero{padding-top:30px}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">J<span>B</span>N</div><div class="tag">PS4 JAILBREAK NETWORK · COMMUNITY PROJECT</div></header>
+<main>
+<section class="hero"><div class="eyebrow">PLAYSTATION 4 · EXPLOIT & HOMEBREW</div><h1>كل أدوات الجلبريك<br>بمكان واحد.</h1><p>واجهة مستقلة لمتابعة سلاسل الاستغلال، إصدارات HEN والـPayloads. نعرض التوافق حسب إصدار النظام، ونفصل بين المعلومة المؤكدة والميزات التجريبية.</p></section>
+<section class="panel"><h2>افحص إصدار جهازك</h2><p class="muted">اختر رقم النظام كما يظهر في Settings → System → System Information.</p><div class="selectrow"><select id="fw" aria-label="إصدار النظام"><option value="14.02">14.02</option><option value="14.00">14.00</option><option value="13.52">13.52</option><option value="13.00">13.00</option><option value="12.02">12.02</option><option value="11.02">11.02</option><option value="9.60">9.60</option><option value="9.00">9.00</option></select><button id="check">اعرض المسار المسجل</button></div><div class="status" id="result" aria-live="polite"><strong>14.02 — مسار موثق في WebKitty:</strong><br>Wobkot (Slopkit) + Afterglow. هذا يثبت توفر سلسلة استغلال مذكورة للموديل/الفيرموير، ولا يضمن نجاح كل محاولة أو عدم حدوث Kernel Panic.</div></section>
+<section><h2>المصادر والأدوات</h2><div class="grid">
+<a class="card" href="https://github.com/ArabPixel/WebKitty" target="_blank" rel="noopener noreferrer"><div class="k">EXPLOIT HOST</div><h3>WebKitty 2.0</h3><p>المصدر المفتوح لواجهة الاستضافة، اختيار سلسلة الاستغلال وHEN، وحماية اختيار Payload غير المدعوم.</p><span class="arrow">المستودع الرسمي ↗</span></a>
+<a class="card" href="https://webkitty.arabpixel.net/" target="_blank" rel="noopener noreferrer"><div class="k">LIVE HOST</div><h3>WebKitty Online</h3><p>الاستضافة الرسمية للمشروع لتجربة الواجهة الحالية مباشرة.</p><span class="arrow">فتح الموقع ↗</span></a>
+<a class="card" href="https://github.com/GoldHEN/GoldHEN/releases" target="_blank" rel="noopener noreferrer"><div class="k">HEN</div><h3>GoldHEN</h3><p>إصدارات GoldHEN وملاحظات التحديث من مستودع المطور الرسمي.</p><span class="arrow">الإصدارات الرسمية ↗</span></a>
+<a class="card" href="https://github.com/ItsJokerZz/nexHEN/releases" target="_blank" rel="noopener noreferrer"><div class="k">HEN</div><h3>nexHEN</h3><p>الإصدارات وملاحظات المطور. لا تختَر نسخة قبل مطابقة دعم الفيرموير.</p><span class="arrow">الإصدارات ↗</span></a>
+<a class="card" href="https://github.com/Golden/ps4debug" target="_blank" rel="noopener noreferrer"><div class="k">DEBUG</div><h3>PS4 Debug</h3><p>أدوات التصحيح والتطوير؛ راجع الإصدار والفيرموير المدعومين قبل التحميل.</p><span class="arrow">المصدر ↗</span></a>
+<a class="card" href="https://consolemods.org/wiki/PS4:Exploit_Chart" target="_blank" rel="noopener noreferrer"><div class="k">REFERENCE</div><h3>Exploit Chart</h3><p>مرجع مستقل لمراجعة نقاط الدخول وسلاسل الاستغلال حسب إصدار النظام.</p><span class="arrow">جدول التوافق ↗</span></a>
+</div></section>
+<section class="panel warn"><h2>مهم قبل التشغيل</h2><p>هذه النسخة الأولية من JBN هي صفحة تجميع ومراجعة مصادر، وليست مستضيف استغلال مستقلًا بعد. لم ننسخ Payloads أو نضمّن ملفات تنفيذية قبل التحقق من مصدرها وبصمتها وترخيص إعادة توزيعها. لا يوجد تشغيل تلقائي؛ راجع إصدار جهازك واحفظ بياناتك، وقد تحدث Kernel Panic حتى مع سلسلة متوافقة.</p></section>
+</main>
+<footer class="foot">JBN — مشروع مجتمعي مستقل وغير تابع لشركة Sony. التوافق المذكور مرجعه مستودع WebKitty ويتغير مع تحديثات المطورين.</footer>
+</div>
+<script>
+const known={
+"14.02":"Wobkot (Slopkit) + Afterglow — مذكور كسلسلة مدعومة في جدول WebKitty.",
+"14.00":"Slopkit + Afterglow — مذكور كسلسلة مدعومة في جدول WebKitty.",
+"13.52":"Slopkit + Relapse — مذكور كسلسلة مدعومة في جدول WebKitty.",
+"13.00":"Slopkit + Netctrl — مذكور كسلسلة مدعومة في جدول WebKitty.",
+"12.02":"Wobkot (Slopkit) + Lapse أو Afterglow — راجع ملاحظات المشروع لاختيار المسار.",
+"11.02":"CSSFontFace + Lapse أو Netctrl — مذكور في جدول WebKitty.",
+"9.60":"PSFree + Lapse أو CSSFontFace + Lapse — حسب المسار والنسخة.",
+"9.00":"CSSFontFace + Netctrl أو Wobkot (Slopkit) + Afterglow — راجع صفحة المصدر."
+};
+const fw=document.getElementById('fw'),out=document.getElementById('result');
+function show(){const v=fw.value;out.innerHTML='<strong>'+v+' — معلومات المصدر:</strong><br>'+known[v]+'<br><span class="muted">هذا ملخص من جدول WebKitty وليس اختبارًا على جهازك. تحقق من أحدث README قبل التشغيل.</span>'}
+document.getElementById('check').addEventListener('click',show);
+</script>
+</body></html>
